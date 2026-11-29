@@ -83,10 +83,11 @@
       var date = c.date || "";
       var dateLabel = date;
       if (date && I().formatDate) dateLabel = I().formatDate(date);
+      var kindLabel = (c.post_kind === "article" || c.kind === "article") ? tr("cardArticle") : tr("conversation");
       return (
         '<a class="card article" href="' + href + '">' +
           '<div class="meta">' +
-            window.escapeHtml(tr("conversation")) +
+            window.escapeHtml(kindLabel) +
             (date ? '<time datetime="' + window.escapeHtml(date) + '">' + window.escapeHtml(dateLabel) + "</time>" : "") +
           "</div>" +
           "<h3>" + title + "</h3>" +
@@ -131,7 +132,8 @@
     var mdLink = document.getElementById("mdAlternate");
     if (mdLink) mdLink.setAttribute("href", "/writing/" + encodeURIComponent(chat.id) + ".md");
 
-    var shownPrompt = pickField(chat, "prompt");
+    var isArticle = (chat.post_kind === "article" || chat.kind === "article");
+    var shownPrompt = isArticle ? "" : pickField(chat, "prompt");
     var promptBlock = "";
     if (shownPrompt) {
       var kind = chat.prompt_kind || "prompt";
@@ -151,35 +153,66 @@
       return true;
     });
 
-    var thread = messages.map(function (m) {
-      var lab = roleLabel(m);
-      return (
-        '<section class="turn ' + lab.cls + '">' +
-          '<p class="turn-role">' + window.escapeHtml(lab.zh) + "</p>" +
-          '<div class="turn-body md">' + window.renderMarkdown(pickField(m, "content")) + "</div>" +
-        "</section>"
-      );
-    }).join("");
+    var thread;
+    if (isArticle) {
+      thread = messages.map(function (m) {
+        return '<div class="essay md">' + window.renderMarkdown(pickField(m, "content")) + "</div>";
+      }).join("");
+    } else {
+      thread = messages.map(function (m) {
+        var lab = roleLabel(m);
+        return (
+          '<section class="turn ' + lab.cls + '">' +
+            '<p class="turn-role">' + window.escapeHtml(lab.zh) + "</p>" +
+            '<div class="turn-body md">' + window.renderMarkdown(pickField(m, "content")) + "</div>" +
+          "</section>"
+        );
+      }).join("");
+    }
 
     var sources = [];
-    if (chat.source_url) {
-      sources.push(
-        '<a href="' + window.escapeHtml(chat.source_url) + '" rel="noopener noreferrer">' +
-        window.escapeHtml(tr("sourceChat")) + "</a>"
-      );
-    }
-    if (chat.prompt_url) {
-      sources.push(
-        '<a href="' + window.escapeHtml(chat.prompt_url) + '" rel="noopener noreferrer">' +
-        window.escapeHtml(tr("sourcePrompt")) + "</a>"
-      );
+    if (isArticle) {
+      if (chat.source_url) {
+        sources.push(
+          '<a href="' + window.escapeHtml(chat.source_url) + '" rel="noopener noreferrer">' +
+          window.escapeHtml(tr("sourceOriginal")) + " (X)</a>"
+        );
+      }
+      if (chat.original_url) {
+        sources.push(
+          '<a href="' + window.escapeHtml(chat.original_url) + '" rel="noopener noreferrer">' +
+          window.escapeHtml(tr("sourceOriginal")) + " (thedankoe.com)</a>"
+        );
+      }
+    } else {
+      if (chat.source_url) {
+        sources.push(
+          '<a href="' + window.escapeHtml(chat.source_url) + '" rel="noopener noreferrer">' +
+          window.escapeHtml(tr("sourceChat")) + "</a>"
+        );
+      }
+      if (chat.prompt_url) {
+        sources.push(
+          '<a href="' + window.escapeHtml(chat.prompt_url) + '" rel="noopener noreferrer">' +
+          window.escapeHtml(tr("sourcePrompt")) + "</a>"
+        );
+      }
     }
 
     var originalNote = "";
     if (loc() !== "zh" && chat.id) {
-      originalNote =
-        '<p class="post-original-note">' + window.escapeHtml(tr("originalConversation")) +
-        ' <a href="/writing/' + encodeURIComponent(chat.id) + '">' + window.escapeHtml(tr("originalLink")) + "</a></p>";
+      if (isArticle) {
+        var note = pickField(chat, "translation_note");
+        if (note) {
+          originalNote =
+            '<p class="post-original-note">' + window.escapeHtml(note) +
+            ' <a href="/writing/' + encodeURIComponent(chat.id) + '">' + window.escapeHtml(tr("chineseVersion")) + "</a></p>";
+        }
+      } else {
+        originalNote =
+          '<p class="post-original-note">' + window.escapeHtml(tr("originalConversation")) +
+          ' <a href="/writing/' + encodeURIComponent(chat.id) + '">' + window.escapeHtml(tr("originalLink")) + "</a></p>";
+      }
     }
 
     var mdPath = "/writing/" + encodeURIComponent(chat.id) + ".md";
@@ -193,7 +226,7 @@
         "<h1>" + window.escapeHtml(title) + "</h1>" +
         '<div class="meta">' +
           (date ? '<time datetime="' + window.escapeHtml(date) + '">' + window.escapeHtml((I().formatDate && I().formatDate(date)) || date) + "</time>" : "") +
-          "<span>" + window.escapeHtml(tr("withGpt")) + "</span>" +
+          (isArticle ? (pickField(chat, "byline") ? "<span>" + window.escapeHtml(pickField(chat, "byline")) + "</span>" : "") : "<span>" + window.escapeHtml(tr("withGpt")) + "</span>") +
         "</div>" +
         tagsHtml(chat) +
       "</header>" +

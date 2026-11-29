@@ -837,6 +837,41 @@
       "es": "Portada de {title}",
       "ko": "《{title}》 표지",
       "ja": "『{title}』の表紙"
+    },
+    "card_conversation": {
+      "zh": "对话",
+      "en": "Conversation",
+      "es": "Conversación",
+      "ko": "대화",
+      "ja": "対話"
+    },
+    "card_article": {
+      "zh": "文章",
+      "en": "Article",
+      "es": "Artículo",
+      "ko": "글",
+      "ja": "記事"
+    },
+    "source_original": {
+      "zh": "原文",
+      "en": "Original",
+      "es": "Original",
+      "ko": "원문",
+      "ja": "原文"
+    },
+    "chinese_version": {
+      "zh": "中文译本",
+      "en": "Read the Chinese translation",
+      "es": "Leer la traducción al chino",
+      "ko": "중국어 번역 보기",
+      "ja": "中国語訳を読む"
+    },
+    "footer_article": {
+      "zh": "匡子闲 · 本文由 kuang 翻译自 Dan Koe 原文，原链接见文末。",
+      "en": "匡子闲 · English is Dan Koe's original essay; the Chinese version was translated by kuang. Original links are at the end of the page.",
+      "es": "匡子闲 · Traducción de kuang a partir del ensayo original de Dan Koe. Los enlaces al original están al final de la página.",
+      "ko": "匡子闲 · Dan Koe 원문을 kuang이 번역했습니다. 원문 링크는 글 끝에 있습니다.",
+      "ja": "匡子闲 · Dan Koe の原文を kuang が翻訳しました。原文リンクはページ末尾にあります。"
     }
   },
   "pairs": [

@@ -824,6 +824,11 @@ html[lang="ja"] .note-book[open] summary::after { content: "閉じる"; }
 }
 .turn.is-user .turn-role { color: var(--accent); }
 .turn-body { color: var(--ink-soft); font-size: 1.02rem; }
+.essay { color: var(--ink-soft); font-size: 1.02rem; }
+.md img {
+  margin: 1.1em 0 1.4em;
+  border-radius: 10px;
+}
 
 .md h2, .md h3, .md h4 {
   font-family: var(--font-serif);

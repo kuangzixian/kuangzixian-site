@@ -60,6 +60,11 @@ def _inline_md(s: str) -> str:
     )
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(
+        r"!\[([^\]]*)\]\((https?:[^)\s]+)\)",
+        r'<img src="\2" alt="\1" loading="lazy">',
+        s,
+    )
+    s = re.sub(
         r"\[([^\]]+)\]\((https?:[^)\s]+)\)",
         r'<a href="\2" rel="noopener noreferrer">\1</a>',
         s,

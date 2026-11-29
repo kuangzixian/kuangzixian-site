@@ -110,7 +110,11 @@
       ko: "이 대화는 원래 중국어로 이루어졌습니다.",
       ja: "この対話はもともと中国語で行われました。"
     },
-    originalLink: { zh: "查看原文", en: "Read the original", es: "Ver el original", ko: "원문 보기", ja: "原文を読む" }
+    originalLink: { zh: "查看原文", en: "Read the original", es: "Ver el original", ko: "원문 보기", ja: "原文を読む" },
+    cardConversation: { zh: "对话", en: "Conversation", es: "Conversación", ko: "대화", ja: "対話" },
+    cardArticle: { zh: "文章", en: "Article", es: "Artículo", ko: "글", ja: "記事" },
+    sourceOriginal: { zh: "原文", en: "Original", es: "Original", ko: "원문", ja: "原文" },
+    chineseVersion: { zh: "中文译本", en: "Read the Chinese translation", es: "Leer la traducción al chino", ko: "중국어 번역 보기", ja: "中国語訳を読む" }
   };
 
   function pathLocale(pathname) {

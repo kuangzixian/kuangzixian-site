@@ -36,6 +36,7 @@ npx wrangler pages deploy dist --project-name kuangzixian --branch main
 ## 增收内容
 
 - **文章 / 对话**：把条目加进 `data/chats.json`，或运行 `python3 scripts/add_chat.py <ChatGPT分享链接>`，再补上标题和摘要。对话正文在 `/writing/<id>`。旧地址 `/chat?id=<id>` 和 `/chat.html?id=<id>` 会跳转到新地址。
+- **翻译文章**：同样加进 `data/chats.json`，并设置 `"post_kind": "article"`，补上各语言的标题、摘要、署名（`byline`）和正文（`content`、`content_en` 等）。文末用 `source_url` / `original_url` 链到原文。英文若直接采用作者原文，请在对应语言的 `translation_note` 里说明。
 - **桌游**：往 `data/boardgames.json` 的 `games` 数组追加一条（`id`、`name_zh`、`name_en`、`players`、`genre_zh`、`genre_en`、`blurb_zh`、`blurb_en`、`emoji`）。介绍只写公开的人数和类型，不要编个人评分或对局次数。
 - **推荐网站**：往 `data/sites.json` 的 `sites` 数组追加一条（必填 `id`、`url`、`name`；可选 `canonical`、`domain`、`title`、`description`、`image`、`image_alt`、`image_source`、`favicon`、`emoji`、`own`）。`own` 为 true 时显示「自己做的 / Made by me」标记。介绍只摘自站点自己的公开信息，不要编造，网址保持原样。数组顺序就是页面上的顺序。旧地址 `#friends`、`#links` 会转到 `#sites`。
 - **音乐**：口味数据在 `data/music.json`，分析报告在 `/music/report`。

@@ -104,6 +104,10 @@ def pick_list(obj: dict, base: str, loc: str) -> list:
     return list(obj.get(f"{base}_{loc}") or obj.get(f"{base}_en") or obj.get(base) or obj.get(base + "_zh") or [])
 
 
+def is_article(chat: dict) -> bool:
+    return (chat.get("post_kind") or chat.get("kind") or "") == "article"
+
+
 def prefix(loc: str) -> str:
     return locales()[loc]["prefix"]
 

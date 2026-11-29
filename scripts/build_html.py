@@ -119,9 +119,11 @@ def writing_card_html(chat: dict, loc: str = "zh") -> str:
     date = chat.get("date") or ""
     date_label = i18n_lib.format_date(date, loc) if date else ""
     time_html = f'<time datetime="{escape_html(date)}">{escape_html(date_label)}</time>' if date else ""
+    kind_key = "card_article" if i18n_lib.is_article(chat) else "card_conversation"
+    kind_label = escape_html(i18n_lib.t_ui(kind_key, loc))
     return (
         f'<a class="card article" href="{href}">'
-        f'<div class="meta"><span class="zh">对话</span><span class="en-only">Conversation</span>{time_html}</div>'
+        f'<div class="meta"><span>{kind_label}</span>{time_html}</div>'
         f"<h3>{title}</h3>"
         f"<p>{summary}</p>"
         f"{tags_html(i18n_lib.pick_list(chat, 'tags', loc))}"
@@ -204,6 +206,12 @@ def prompt_block_html(chat: dict, loc: str = "zh") -> str:
 
 
 def thread_html(chat: dict, loc: str = "zh") -> str:
+    if i18n_lib.is_article(chat):
+        parts = []
+        for msg in visible_messages(chat):
+            content = i18n_lib.pick(msg, "content", loc)
+            parts.append(f'<div class="essay md">{render_markdown(content)}</div>')
+        return "".join(parts)
     parts = []
     for msg in visible_messages(chat):
         zh, en, cls = role_label(msg)
@@ -220,18 +228,31 @@ def thread_html(chat: dict, loc: str = "zh") -> str:
 
 def sources_html(chat: dict, loc: str = "zh") -> str:
     sources = []
-    if chat.get("source_url"):
-        sources.append(
-            f'<a href="{attr(chat["source_url"])}" rel="noopener noreferrer">'
-            f'{escape_html(i18n_lib.t_ui("source_chat", loc))}'
-            "</a>"
-        )
-    if chat.get("prompt_url"):
-        sources.append(
-            f'<a href="{attr(chat["prompt_url"])}" rel="noopener noreferrer">'
-            f'{escape_html(i18n_lib.t_ui("source_prompt", loc))}'
-            "</a>"
-        )
+    if i18n_lib.is_article(chat):
+        label = i18n_lib.t_ui("source_original", loc)
+        if chat.get("source_url"):
+            sources.append(
+                f'<a href="{attr(chat["source_url"])}" rel="noopener noreferrer">'
+                f"{escape_html(label)} (X)</a>"
+            )
+        if chat.get("original_url"):
+            sources.append(
+                f'<a href="{attr(chat["original_url"])}" rel="noopener noreferrer">'
+                f"{escape_html(label)} (thedankoe.com)</a>"
+            )
+    else:
+        if chat.get("source_url"):
+            sources.append(
+                f'<a href="{attr(chat["source_url"])}" rel="noopener noreferrer">'
+                f'{escape_html(i18n_lib.t_ui("source_chat", loc))}'
+                "</a>"
+            )
+        if chat.get("prompt_url"):
+            sources.append(
+                f'<a href="{attr(chat["prompt_url"])}" rel="noopener noreferrer">'
+                f'{escape_html(i18n_lib.t_ui("source_prompt", loc))}'
+                "</a>"
+            )
     if not sources:
         return ""
     return '<p class="post-source">' + " · ".join(sources) + "</p>"
@@ -241,6 +262,15 @@ def original_note_html(chat: dict, loc: str) -> str:
     if loc == "zh":
         return ""
     href = i18n_lib.localize_path(f"/writing/{chat.get('id') or ''}", "zh")
+    if i18n_lib.is_article(chat):
+        note = i18n_lib.pick(chat, "translation_note", loc)
+        if not note:
+            return ""
+        link = i18n_lib.t_ui("chinese_version", loc)
+        return (
+            f'<p class="post-original-note">{escape_html(note)} '
+            f'<a href="{attr(href)}">{escape_html(link)}</a></p>'
+        )
     note = i18n_lib.t_ui("original_conversation", loc)
     link = i18n_lib.t_ui("original_link", loc)
     return (
@@ -255,7 +285,11 @@ def article_html(chat: dict, loc: str = "zh") -> str:
     date_label = i18n_lib.format_date(date, loc) if date else ""
     time_html = f'<time datetime="{attr(date)}">{escape_html(date_label)}</time>' if date else ""
     kicker = i18n_lib.t_ui("writing_kicker", loc)
-    with_gpt = i18n_lib.t_ui("with_gpt", loc)
+    if i18n_lib.is_article(chat):
+        byline = i18n_lib.pick(chat, "byline", loc)
+    else:
+        byline = i18n_lib.t_ui("with_gpt", loc)
+    byline_html = f"<span>{escape_html(byline)}</span>" if byline else ""
     back = i18n_lib.t_ui("back_writing", loc)
     return (
         f'<p class="post-back"><a href="/#writing">{escape_html(back)}</a></p>'
@@ -264,7 +298,7 @@ def article_html(chat: dict, loc: str = "zh") -> str:
         f"<h1>{escape_html(title)}</h1>"
         '<div class="meta">'
         f"{time_html}"
-        f"<span>{escape_html(with_gpt)}</span>"
+        f"{byline_html}"
         "</div>"
         f"{tags_html(i18n_lib.pick_list(chat, 'tags', loc))}"
         "</header>"
@@ -280,6 +314,28 @@ def json_ld(chat: dict, loc: str = "zh") -> str:
     summary = i18n_lib.pick(chat, "summary", loc) or title
     url = i18n_lib.abs_url(f"/writing/{chat['id']}", loc)
     published = chat.get("datetime") or chat.get("date") or ""
+    if i18n_lib.is_article(chat):
+        body_parts = [i18n_lib.pick(msg, "content", loc) or "" for msg in visible_messages(chat)]
+        data = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": title,
+            "alternativeHeadline": chat.get("title_en") or chat.get("title") or title,
+            "description": summary,
+            "url": url,
+            "mainEntityOfPage": url,
+            "image": AVATAR,
+            "datePublished": published,
+            "inLanguage": i18n_lib.locales()[loc]["html_lang"],
+            "author": {"@type": "Person", "name": chat.get("author") or "Dan Koe"},
+            "translator": {"@type": "Person", "name": "匡子闲", "alternateName": chat.get("translator") or "kuang", "@id": PERSON_ID, "url": f"{SITE}/"},
+            "publisher": {"@type": "Person", "name": "匡子闲", "@id": PERSON_ID},
+            "text": "\n\n".join(p for p in body_parts if p) or summary,
+        }
+        same_as = [u for u in (chat.get("source_url"), chat.get("original_url")) if u]
+        if same_as:
+            data["sameAs"] = same_as
+        return json.dumps(data, ensure_ascii=False, indent=2)
     comments = []
     if chat.get("prompt"):
         comments.append(
@@ -407,6 +463,8 @@ def build_chat_page(chat: dict, loc: str = "zh") -> str:
     published_meta = (
         f'  <meta property="article:published_time" content="{attr(published)}">\n' if published else ""
     )
+    page_author = (chat.get("author") or "Dan Koe") if i18n_lib.is_article(chat) else "匡子闲"
+    footer_key = "footer_article" if i18n_lib.is_article(chat) else "footer_chat"
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -414,7 +472,7 @@ def build_chat_page(chat: dict, loc: str = "zh") -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape_html(full_title)}</title>
   <meta name="description" content="{attr(desc)}">
-  <meta name="author" content="匡子闲">
+  <meta name="author" content="{attr(page_author)}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="匡子闲的空间">
   <meta property="og:title" content="{attr(full_title)}">
@@ -458,7 +516,7 @@ def build_chat_page(chat: dict, loc: str = "zh") -> str:
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>{escape_html(i18n_lib.t_ui("footer_chat", loc))}</p>
+      <p>{escape_html(i18n_lib.t_ui(footer_key, loc))}</p>
       <p><a href="/">{escape_html(i18n_lib.t_ui("home_link", loc))}</a> · <a href="/#writing">{escape_html(i18n_lib.t_ui("writing", loc))}</a> · <a href="/data/chats.json">chats.json</a> · <a href="{attr(md_href)}">Markdown</a></p>
       <p><a href="/llms.txt">For AI agents: llms.txt</a></p>
     </div>
