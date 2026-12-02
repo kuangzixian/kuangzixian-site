@@ -400,11 +400,17 @@ def xhtml_links(path: str) -> list[str]:
     return lines
 
 
+def latest_period(stats: dict, prefix: str) -> tuple[str, dict]:
+    """Newest 'year_YYYY' / 'month_YYYY_MM' block in reading.json stats (written by sync_weread.py)."""
+    keys = sorted(k for k in stats if k.startswith(prefix))
+    return (keys[-1], stats[keys[-1]]) if keys else ("", {})
+
+
 def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict | None = None) -> str:
     bio = profile.get("bio") or {}
     shelf = reading.get("public_shelf") or {}
     stats = (reading.get("stats") or {}).get("overall") or {}
-    year = (reading.get("stats") or {}).get("year_2026") or {}
+    year_key, year = latest_period(reading.get("stats") or {}, "year_")
     lines = [
         "# 匡子闲",
         "",
@@ -477,7 +483,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
         "",
         f"- 微信读书公开档案（检索于 {retrieved}，时区 {tz}）：累计阅读 {stats.get('total_read_time') or ''}，有效阅读 {fmt_int(stats.get('read_days') or 0)} 天，读过 {stats.get('books_read')} 本、读完 {stats.get('books_finished')} 本，笔记 {fmt_int(stats.get('notes') or 0)} 条。官方统计口径可能包含未出现在公开书架上的记录。",
         f"- 公开书架：{shelf.get('books', 0)} 本书、{shelf.get('albums', 0)} 部有声书。已排除 {shelf.get('excluded_secret_books', 0)} 本私密书，以及「文章收藏」入口。",
-        f"- 2026 年截至检索日：读过 {year.get('books_read')} 本、读完 {year.get('books_finished')} 本，阅读 {year.get('total_read_time')}、{year.get('read_days')} 天。",
+        f"- {year_key[5:]} 年截至检索日：读过 {year.get('books_read')} 本、读完 {year.get('books_finished')} 本，阅读 {year.get('total_read_time')}、{year.get('read_days')} 天。",
         f"- 阅读偏好（官方统计用语）：{stats.get('prefer_category_word') or ''}，{stats.get('prefer_time_word') or ''}。微信读书注册于 {stats.get('registered_at') or ''}。",
         "- 日志文章（与 GPT 的对话，以及翻译），点开可见全文：",
     ]
@@ -532,7 +538,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
 def build_index_md(profile: dict, reading: dict, chats: list[dict], sites: dict | None = None) -> str:
     bio = profile.get("bio") or {}
     stats = (reading.get("stats") or {}).get("overall") or {}
-    year = (reading.get("stats") or {}).get("year_2026") or {}
+    year_key, year = latest_period(reading.get("stats") or {}, "year_")
     shelf = reading.get("public_shelf") or {}
     lines = [
         "# 匡子闲",
@@ -543,7 +549,7 @@ def build_index_md(profile: dict, reading: dict, chats: list[dict], sites: dict 
         "",
         "## 阅读",
         "",
-        f"微信读书记录始于 {stats.get('registered_at')}。截至 {reading.get('retrieved_at')}（{reading.get('timezone') or 'Asia/Shanghai'}）：累计阅读 {stats.get('total_read_time')}，有效阅读 {fmt_int(stats.get('read_days') or 0)} 天，读过 {stats.get('books_read')} 本、读完 {stats.get('books_finished')} 本。2026 年读过 {year.get('books_read')} 本、读完 {year.get('books_finished')} 本。{stats.get('prefer_category_word') or ''}，{stats.get('prefer_time_word') or ''}。",
+        f"微信读书记录始于 {stats.get('registered_at')}。截至 {reading.get('retrieved_at')}（{reading.get('timezone') or 'Asia/Shanghai'}）：累计阅读 {stats.get('total_read_time')}，有效阅读 {fmt_int(stats.get('read_days') or 0)} 天，读过 {stats.get('books_read')} 本、读完 {stats.get('books_finished')} 本。{year_key[5:]} 年读过 {year.get('books_read')} 本、读完 {year.get('books_finished')} 本。{stats.get('prefer_category_word') or ''}，{stats.get('prefer_time_word') or ''}。",
         f"公开书架有 {shelf.get('books', 0)} 本书和 {shelf.get('albums', 0)} 部有声书。完整书单、在读书和划线见 [reading.md]({SITE}/reading.md)。",
         "",
         "## 项目",
@@ -625,8 +631,9 @@ def prefer_categories(stats_block: dict) -> list[str]:
 def build_reading_md(reading: dict) -> str:
     stats = reading.get("stats") or {}
     overall = stats.get("overall") or {}
-    year = stats.get("year_2026") or {}
-    month = stats.get("month_2026_11") or {}
+    year_key, year = latest_period(stats, "year_")
+    month_key, month = latest_period(stats, "month_")
+    month_y, month_m = (month_key.split("_")[1], int(month_key.split("_")[2])) if month_key else ("", 0)
     shelf = reading.get("public_shelf") or {}
     lines = [
         "# 阅读 / Reading",
@@ -655,7 +662,7 @@ def build_reading_md(reading: dict) -> str:
         lines += ["", "分类偏好：", ""] + cats
     lines += [
         "",
-        "### 2026 年",
+        f"### {year_key[5:]} 年",
         "",
         f"- 阅读时长：{year.get('total_read_time')}",
         f"- 阅读天数：{year.get('read_days')} 天，日均 {year.get('day_average')}",
@@ -668,7 +675,7 @@ def build_reading_md(reading: dict) -> str:
         lines += ["", "分类偏好：", ""] + ycats
     lines += [
         "",
-        "### 2026 年 11 月（截至检索日）",
+        f"### {month_y} 年 {month_m} 月（截至检索日）",
         "",
         f"- 阅读时长：{month.get('total_read_time')}",
         f"- 阅读天数：{month.get('read_days')} 天，日均 {month.get('day_average')}",

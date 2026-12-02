@@ -818,8 +818,6 @@ def apply_section_heads(html: str, loc: str) -> str:
         ("推荐网站", "sites"),
         ("社交链接", "social"),
         ("笔记与划线", "notes_highlights"),
-        ("2026 年 11 月", "month_2026_11"),
-        ("2026 年", "year_2026"),
         ("几本简介", "blurbs"),
         ("正在读", "reading_now"),
         ("说说", "mood"),
@@ -835,6 +833,29 @@ def apply_section_heads(html: str, loc: str) -> str:
         ("读完", "finished"),
         ("书架", "shelf"),
     ]
+    # "2026 年 12 月" / "2026 年" stat-card headings: any year or month (kept generic so
+    # scripts/sync_weread.py can roll them forward without touching this file).
+    def _year_month(m):
+        y, mo = int(m.group(2)), int(m.group(3))
+        if loc == "zh":
+            txt = f"{y} 年 {mo} 月"
+        elif loc == "ko":
+            txt = f"{y}년 {mo}월"
+        elif loc == "ja":
+            txt = f"{y}年{mo}月"
+        elif loc == "es":
+            txt = f"{('ene feb mar abr may jun jul ago sep oct nov dic'.split())[mo - 1].capitalize()} {y}"
+        else:
+            txt = f"{('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())[mo - 1]} {y}"
+        return m.group(1) + txt + m.group(4)
+
+    def _year(m):
+        y = int(m.group(2))
+        txt = {"zh": f"{y} 年", "ko": f"{y}년", "ja": f"{y}年"}.get(loc, str(y))
+        return m.group(1) + txt + m.group(3)
+
+    html = re.sub(r"(<h[23]\b[^>]*>)(\d{4}) 年 (\d{1,2}) 月(</h[23]>)", _year_month, html)
+    html = re.sub(r"(<h[23]\b[^>]*>)(\d{4}) 年(</h[23]>)", _year, html)
     for zh, key in mapping:
         heading = t_ui(key, loc)
         html = re.sub(

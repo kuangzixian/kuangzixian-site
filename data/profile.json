@@ -192,14 +192,14 @@
   "reading": {
     "source": "微信读书",
     "detail_file": "/data/reading.json",
-    "retrieved_at": "2026-11-14T23:25:00+08:00",
+    "retrieved_at": "2026-12-02T17:42:00+08:00",
     "privacy_note": "已排除微信读书中标记为私密（secret=1）的条目，以及「文章收藏」入口。官方阅读统计为账号汇总口径，可能包含未出现在公开书架上的阅读记录；书单、封面、划线和想法只来自公开书架。",
     "stats": {
       "overall": {
-        "total_read_time_sec": 4561647,
-        "total_read_time": "1267小时7分钟",
-        "read_days": 2001,
-        "books_read": 376,
+        "total_read_time_sec": 4597910,
+        "total_read_time": "1277小时11分钟",
+        "read_days": 2019,
+        "books_read": 379,
         "books_finished": 108,
         "notes": 1545,
         "prefer_category_word": "偏好阅读文学",
@@ -207,9 +207,9 @@
         "prefer_categories": [
           {
             "title": "文学",
-            "reading_count": 58,
-            "reading_time_sec": 729564,
-            "reading_time": "202小时39分钟"
+            "reading_count": 59,
+            "reading_time_sec": 738677,
+            "reading_time": "205小时11分钟"
           },
           {
             "title": "影视原著",
@@ -219,21 +219,21 @@
           },
           {
             "title": "计算机",
-            "reading_count": 90,
-            "reading_time_sec": 498533,
-            "reading_time": "138小时28分钟"
+            "reading_count": 91,
+            "reading_time_sec": 499860,
+            "reading_time": "138小时51分钟"
           },
           {
             "title": "经济理财",
             "reading_count": 53,
-            "reading_time_sec": 468905,
-            "reading_time": "130小时15分钟"
+            "reading_time_sec": 469202,
+            "reading_time": "130小时20分钟"
           },
           {
             "title": "社会小说",
-            "reading_count": 25,
-            "reading_time_sec": 293236,
-            "reading_time": "81小时27分钟"
+            "reading_count": 27,
+            "reading_time_sec": 318553,
+            "reading_time": "88小时29分钟"
           },
           {
             "title": "历史",
@@ -243,30 +243,31 @@
           }
         ],
         "registered_at": "2015-10-10",
-        "read_rate_percent": 86
+        "read_rate_percent": 86,
+        "prefer_bar_max_sec": 1180221
       },
       "year_2026": {
-        "total_read_time_sec": 835572,
-        "total_read_time": "232小时6分钟",
-        "read_days": 227,
-        "day_average_sec": 2627,
+        "total_read_time_sec": 871835,
+        "total_read_time": "242小时10分钟",
+        "read_days": 245,
+        "day_average_sec": 2594,
         "day_average": "43分钟",
-        "books_read": 38,
+        "books_read": 42,
         "books_finished": 11,
         "notes": 54,
         "prefer_category_word": "偏好阅读文学",
         "prefer_categories": [
           {
             "title": "文学",
-            "reading_count": 8,
-            "reading_time_sec": 144995,
-            "reading_time": "40小时16分钟"
+            "reading_count": 9,
+            "reading_time_sec": 154108,
+            "reading_time": "42小时48分钟"
           },
           {
             "title": "社会小说",
-            "reading_count": 5,
-            "reading_time_sec": 101343,
-            "reading_time": "28小时9分钟"
+            "reading_count": 7,
+            "reading_time_sec": 126660,
+            "reading_time": "35小时11分钟"
           },
           {
             "title": "影视原著",
@@ -294,69 +295,63 @@
           }
         ]
       },
-      "month_2026_11": {
-        "total_read_time_sec": 7839,
-        "total_read_time": "2小时10分钟",
-        "read_days": 14,
-        "day_average_sec": 559,
-        "day_average": "9分钟",
-        "books_read": 2,
-        "books_finished": 1,
-        "notes": 1,
-        "prefer_category_word": "偏好阅读个人成长"
+      "month_2026_12": {
+        "total_read_time_sec": 9420,
+        "total_read_time": "2小时37分钟",
+        "read_days": 2,
+        "day_average_sec": 4710,
+        "day_average": "1小时18分钟",
+        "books_read": 1,
+        "books_finished": 0,
+        "notes": 0,
+        "prefer_category_word": "偏好阅读社会小说"
       }
     },
     "public_shelf_counts": {
-      "books": 179,
+      "books": 182,
       "albums": 2,
-      "excluded_secret_books": 9,
+      "excluded_secret_books": 8,
       "excluded_mp_article_collection": true
     },
     "currently_reading": [
       {
-        "title": "Go语言底层原理剖析",
-        "author": "郑建勋",
-        "progress": 95,
-        "last_read": "2026-10-08"
+        "title": "问心三部曲（追问+初心+撕裂）",
+        "author": "丁捷",
+        "progress": 19,
+        "last_read": "2026-12-02"
       },
       {
-        "title": "如何高效学习：1年完成麻省理工4年33门课程的整体性学习法",
-        "author": "斯科特·扬",
-        "progress": 99,
-        "last_read": "2026-10-17"
+        "title": "尤利西斯（全2册）（人文经典·名著名译丛书）",
+        "author": "[爱尔兰]詹姆斯·乔伊斯",
+        "progress": 20,
+        "last_read": "2026-11-30"
+      },
+      {
+        "title": "Vibe Coding：AI 编程时代的认知重构",
+        "author": "张昕东",
+        "progress": 25,
+        "last_read": "2026-11-29"
+      },
+      {
+        "title": "经济学原理（超值白金版）",
+        "author": "[英]马歇尔",
+        "progress": 1,
+        "last_read": "2026-11-18"
+      },
+      {
+        "title": "面纱（珍藏版）",
+        "author": "[英]W.毛姆·萨默塞特",
+        "progress": 9,
+        "last_read": "2026-11-18"
       },
       {
         "title": "因为独特",
         "author": "李翔",
         "progress": 15,
-        "last_read": "2026-10-28"
-      },
-      {
-        "title": "凤凰架构：构建可靠的大型分布式系统",
-        "author": "周志明",
-        "progress": 9,
-        "last_read": "2026-10-25"
-      },
-      {
-        "title": "日本蜡烛图技术：古老东方投资术的现代指南",
-        "author": "史蒂夫·尼森",
-        "progress": 6,
-        "last_read": "2026-10-20"
-      },
-      {
-        "title": "撒旦探戈（2025诺奖得主作品）",
-        "author": "[匈牙利]克拉斯诺霍尔卡伊·拉斯洛",
-        "progress": 5,
-        "last_read": "2026-10-25"
+        "last_read": "2026-11-18"
       }
     ],
     "finished_on_public_shelf": [
-      {
-        "title": "东京八平米",
-        "author": "吉井忍",
-        "finish_date": "2026-10-20",
-        "progress": 100
-      },
       {
         "title": "如何高效学习：1年完成麻省理工4年33门课程的整体性学习法",
         "author": "斯科特·扬",
@@ -379,7 +374,7 @@
     "notebooks": {
       "total_books_with_notes": 214,
       "total_note_count": 1545,
-      "public_shelf_books_with_notes": 73,
+      "public_shelf_books_with_notes": 72,
       "note_count_formula": "reviewCount + noteCount + bookmarkCount"
     }
   }

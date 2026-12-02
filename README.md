@@ -12,6 +12,7 @@
 
 - 个人资料：`data/profile.json`
 - 阅读明细：`data/reading.json`（来自微信读书公开书架；私密书和「文章收藏」未收录）
+- 阅读数据每周同步：`scripts/sync_weread.py`，步骤见 `docs/weread-sync.md`
 - 与 GPT 的对话：`data/chats.json`
 - 音乐口味：`data/music.json`
 - 桌游：`data/boardgames.json`

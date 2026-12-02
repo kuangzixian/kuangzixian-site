@@ -616,5 +616,17 @@
     "es": "«红昭愿» de Yinque Shiting es una de las canciones de estilo antiguo que más se han guardado.",
     "ko": "음궐시청의 《红昭愿》은 고풍 팝 가운데 자주 담긴 곡입니다.",
     "ja": "音阙诗听の『红昭愿』は、古風ポップのなかでもよく保存されている一曲です。"
+  },
+  "期刊杂志": {
+    "en": "Magazines & Periodicals",
+    "es": "Revistas y publicaciones periódicas",
+    "ko": "잡지·정기간행물",
+    "ja": "雑誌・定期刊行物"
+  },
+  "纪实小说": {
+    "en": "Documentary Fiction",
+    "es": "Novela documental",
+    "ko": "실화 소설",
+    "ja": "ノンフィクション小説"
   }
 }
