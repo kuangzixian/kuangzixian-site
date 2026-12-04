@@ -2379,6 +2379,97 @@
       "es": "Los juegos de mesa solo indican el número de jugadores y el género; las descripciones de los sitios se toman de sus propias páginas públicas.",
       "ko": "보드게임에는 공개된 인원과 장르만 적었고, 추천 사이트 소개는 각 사이트가 공개한 내용에서 가져왔습니다.",
       "ja": "ボードゲームは公開されている人数とジャンルだけを記し、おすすめサイトの紹介は各サイトの公開情報から抜粋しています。"
+    },
+    {
+      "zh": "2026 年 Git 总结",
+      "en": "Git Wrapped 2026",
+      "es": "Git Wrapped 2026",
+      "ko": "Git Wrapped 2026",
+      "ja": "Git Wrapped 2026"
+    },
+    {
+      "zh": "我 2026 年在 GitHub 上的提交记录。卡片和完整结果来自 Git Wrapped。",
+      "en": "My 2026 GitHub year in review. The card and full results come from Git Wrapped.",
+      "es": "Mi resumen de 2026 en GitHub. La tarjeta y los resultados completos provienen de Git Wrapped.",
+      "ko": "2026년 GitHub 활동 요약입니다. 카드와 전체 결과는 Git Wrapped에서 가져왔습니다.",
+      "ja": "2026年の GitHub の振り返りです。カードと詳しい結果は Git Wrapped からのものです。"
+    },
+    {
+      "zh": "提交 · 日均 5.4 次",
+      "en": "commits · 5.4 a day",
+      "es": "commits · 5,4 al día",
+      "ko": "커밋 · 하루 평균 5.4회",
+      "ja": "コミット · 1日平均 5.4 回"
+    },
+    {
+      "zh": "最长连续 · 10/26–11/6",
+      "en": "longest streak · Oct 26 – Nov 6",
+      "es": "racha más larga · 26 oct – 6 nov",
+      "ko": "최장 연속 · 10/26–11/6",
+      "ja": "最長連続 · 10/26–11/6"
+    },
+    {
+      "zh": "十一月",
+      "en": "November",
+      "es": "Noviembre",
+      "ko": "11월",
+      "ja": "11月"
+    },
+    {
+      "zh": "最佳月份 · 408 次",
+      "en": "best month · 408 commits",
+      "es": "mejor mes · 408 commits",
+      "ko": "최고의 달 · 408회",
+      "ja": "最多の月 · 408 回"
+    },
+    {
+      "zh": "周一",
+      "en": "Monday",
+      "es": "Lunes",
+      "ko": "월요일",
+      "ja": "月曜日"
+    },
+    {
+      "zh": "最佳日 · 406 次",
+      "en": "best day · 406 commits",
+      "es": "mejor día · 406 commits",
+      "ko": "최고의 요일 · 406회",
+      "ja": "最多の曜日 · 406 回"
+    },
+    {
+      "zh": "活跃天数",
+      "en": "active days",
+      "es": "días activos",
+      "ko": "활동일",
+      "ja": "活動日"
+    },
+    {
+      "zh": "前 2%",
+      "en": "Top 2%",
+      "es": "Top 2%",
+      "ko": "상위 2%",
+      "ja": "上位 2%"
+    },
+    {
+      "zh": "常用语言",
+      "en": "Languages",
+      "es": "Lenguajes",
+      "ko": "언어",
+      "ja": "言語"
+    },
+    {
+      "zh": "数据来自 <a href=\"https://git-wrapped.com/profiles/kuangzixian\" target=\"_blank\" rel=\"noopener noreferrer\">Git Wrapped</a>。",
+      "en": "Data from <a href=\"https://git-wrapped.com/profiles/kuangzixian\" target=\"_blank\" rel=\"noopener noreferrer\">Git Wrapped</a>.",
+      "es": "Datos de <a href=\"https://git-wrapped.com/profiles/kuangzixian\" target=\"_blank\" rel=\"noopener noreferrer\">Git Wrapped</a>.",
+      "ko": "데이터 출처: <a href=\"https://git-wrapped.com/profiles/kuangzixian\" target=\"_blank\" rel=\"noopener noreferrer\">Git Wrapped</a>.",
+      "ja": "データは <a href=\"https://git-wrapped.com/profiles/kuangzixian\" target=\"_blank\" rel=\"noopener noreferrer\">Git Wrapped</a> からのものです。"
+    },
+    {
+      "zh": "Git 年度总结来自 Git Wrapped（2026-12-04）。统计的是 GitHub 用户 @kuangzixian 在 2026 年的公开活动。卡片已保存在本站，完整页面见 git-wrapped.com。",
+      "en": "The Git year in review comes from Git Wrapped (4 Dec 2026) and covers public 2026 activity for the GitHub user @kuangzixian. The card is saved on this site; the full page is at git-wrapped.com.",
+      "es": "El resumen anual de Git proviene de Git Wrapped (4 dic 2026) y cubre la actividad pública de 2026 del usuario de GitHub @kuangzixian. La tarjeta está guardada en este sitio; la página completa está en git-wrapped.com.",
+      "ko": "Git 연말 결산은 Git Wrapped(2026년 12월 4일)에서 가져왔으며, GitHub 사용자 @kuangzixian의 2026년 공개 활동을 다룹니다. 카드는 이 사이트에 저장되어 있고, 전체 페이지는 git-wrapped.com에서 볼 수 있습니다.",
+      "ja": "Git の年間まとめは Git Wrapped（2026年12月4日）からのもので、GitHub ユーザー @kuangzixian の 2026 年の公開活動を対象にしています。カードはこのサイトに保存してあり、詳しいページは git-wrapped.com にあります。"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "year": 2026,
+  "username": "kuangzixian",
+  "source": "Git Wrapped",
+  "url": "https://git-wrapped.com/profiles/kuangzixian",
+  "retrieved_at": "2026-12-04T14:20:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "commits": 1816,
+  "commits_per_day": 5.4,
+  "longest_streak_days": 12,
+  "longest_streak_start": "2026-10-26",
+  "longest_streak_end": "2026-11-06",
+  "best_month": "November",
+  "best_month_commits": 408,
+  "best_day": "Monday",
+  "best_day_commits": 406,
+  "active_days": 221,
+  "rank": "Top 2%",
+  "class": "Elite Class",
+  "languages": [
+    {
+      "name": "TypeScript",
+      "percent": 64
+    },
+    {
+      "name": "HTML",
+      "percent": 16
+    },
+    {
+      "name": "JavaScript",
+      "percent": 16
+    },
+    {
+      "name": "CSS",
+      "percent": 4
+    }
+  ],
+  "card_image": "images/git-wrapped-2026.png"
+}

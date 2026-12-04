@@ -70,6 +70,51 @@ def site_brief_lines(data: dict | None = None) -> list[str]:
     ]
 
 
+
+def load_git_wrapped() -> dict:
+    path = DATA / "git_wrapped.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def git_wrapped_brief_lines(data: dict | None = None) -> list[str]:
+    data = data or load_git_wrapped()
+    if not data:
+        return []
+    langs = "、".join(
+        f"{item.get('name')} {item.get('percent')}%"
+        for item in data.get("languages") or []
+        if item.get("name")
+    )
+    url = data.get("url") or "https://git-wrapped.com/profiles/kuangzixian"
+    retrieved = data.get("retrieved_at") or ""
+    tz = data.get("timezone") or "Asia/Shanghai"
+    commits = data.get("commits")
+    per_day = data.get("commits_per_day")
+    streak = data.get("longest_streak_days")
+    streak_start = data.get("longest_streak_start") or ""
+    streak_end = data.get("longest_streak_end") or ""
+    best_month = data.get("best_month_commits")
+    best_day = data.get("best_day_commits")
+    active = data.get("active_days")
+    rank = data.get("rank") or ""
+    klass = data.get("class") or ""
+    lines = [
+        f"- 2026 年 GitHub 年度总结来自 Git Wrapped（检索于 {retrieved}，{tz}）。栏目：[HTML]({SITE}/#git-wrapped)，来源：[{url}]({url})，JSON：[git_wrapped.json]({SITE}/data/git_wrapped.json)。",
+        f"- 提交 {fmt_int(commits or 0)} 次（日均 {per_day}），最长连续 {streak} 天（{streak_start} 至 {streak_end}），最佳月份 11 月（{best_month} 次），最佳日是周一（{best_day} 次），活跃 {active} 天。排名 {rank}，{klass}。"
+        + (f"常用语言：{langs}。" if langs else ""),
+    ]
+    return lines
+
+
+def git_wrapped_section_md(data: dict | None = None) -> str:
+    lines = git_wrapped_brief_lines(data)
+    if not lines:
+        return ""
+    return "\n".join(["## Git Wrapped 2026", ""] + lines + [""])
+
+
 def build_sites_md(data: dict | None = None) -> str:
     data = data or load_sites()
     sites = site_entries(data)
@@ -434,6 +479,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
         f"- [Board games tab]({SITE}/#boardgames)",
         f"- [Recommended sites]({SITE}/sites.md)",
         f"- [Recommended sites tab]({SITE}/#sites)",
+        f"- [Git Wrapped 2026]({SITE}/#git-wrapped)",
     ]
     for chat in chats:
         lines.append(f"- [{chat['title']}]({writing_html_url(chat['id'])})（Markdown：[writing/{chat['id']}.md]({writing_md_url(chat['id'])})）")
@@ -445,9 +491,9 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
         "",
         "## What this site is",
         "",
-        "这是匡子闲的个人主页，页面装扮成经典 QQ 空间的样子，用选项卡分别查看主页、日志、读书、音乐、桌游、推荐网站、留言板和个人档。本站不是公开 API、SDK 文档，也不是产品定价或登录平台。",
+        "这是匡子闲的个人主页，页面装扮成经典 QQ 空间的样子，用选项卡分别查看主页、日志、读书、音乐、桌游、推荐网站、留言板和个人档。个人档里有开源项目、社交链接，以及 2026 年的 Git Wrapped 年度总结。本站不是公开 API、SDK 文档，也不是产品定价或登录平台。",
         "站点提供中文、英语、西班牙语、韩语和日语界面：中文首页在 `/`，其他语言分别在 `/en/`、`/es/`、`/ko/`、`/ja/`。日志正文（与 GPT 的对话，以及翻译文章）托管在本站，方便中国大陆和海外访问。",
-        "机器可读入口是 `/llms.txt`、`/llms-full.txt`、各页 Markdown，以及 `/data/profile.json`、`/data/reading.json`、`/data/chats.json`、`/data/sites.json`、`/data/music.json`、`/data/boardgames.json`。",
+        "机器可读入口是 `/llms.txt`、`/llms-full.txt`、各页 Markdown，以及 `/data/profile.json`、`/data/reading.json`、`/data/chats.json`、`/data/sites.json`、`/data/music.json`、`/data/boardgames.json`、`/data/git_wrapped.json`。",
         "",
         "## Best-known work",
         "",
@@ -477,6 +523,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
                 extra += f" 主要语言：{lang}。"
             lines.append(f"- {title}：{extra}")
 
+    lines += git_wrapped_brief_lines()
     retrieved = reading.get("retrieved_at") or profile.get("updated_at") or ""
     tz = reading.get("timezone") or profile.get("timezone") or "Asia/Shanghai"
     lines += [
@@ -510,6 +557,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
         "- 本站是个人主页，不是公开 API，也没有 SDK、定价、注册或 OAuth。",
         "- 不要把留言板接口当成 agent 可随意调用的写入 API。",
         "- 项目的名称、一句话介绍、在线体验地址和源码地址以 `/data/projects.json` 为准（`/data/profile.json` 的 projects 由它生成）。不要补充其中没有写出的功能。",
+        "- Git 年度总结来自 Git Wrapped，数字以 `/data/git_wrapped.json` 为准。不要编造未记录的 GitHub 统计。",
         "- 微信读书的官方统计是账号汇总口径，可能包含未出现在公开书架上的阅读记录。书单、划线和想法只来自公开书架。",
         "- 留言是访客写的，不代表匡子闲本人的观点。",
         "- 音乐栏目来自公开的网易云收藏歌单，不是播放次数或听歌年份。默认把第 1 首当作最新收藏，这一排序未经另行确认。不要把推荐写成他已经在听的歌。",
@@ -518,7 +566,7 @@ def build_llms_txt(profile: dict, reading: dict, chats: list[dict], sites: dict 
         "",
         "## Agent guidance",
         "",
-        f"- 关于匡子闲的事实，请优先使用 [llms.txt]({SITE}/llms.txt)、[llms-full.txt]({SITE}/llms-full.txt)、[index.md]({SITE}/index.md)、[reading.md]({SITE}/reading.md)、[writing.md]({SITE}/writing.md)、[music.md]({SITE}/music.md)、[boardgames.md]({SITE}/boardgames.md)、[sites.md]({SITE}/sites.md)，以及 `/data/profile.json`、`/data/reading.json`、`/data/chats.json`、`/data/sites.json`、`/data/music.json`、`/data/boardgames.json`。",
+        f"- 关于匡子闲的事实，请优先使用 [llms.txt]({SITE}/llms.txt)、[llms-full.txt]({SITE}/llms-full.txt)、[index.md]({SITE}/index.md)、[reading.md]({SITE}/reading.md)、[writing.md]({SITE}/writing.md)、[music.md]({SITE}/music.md)、[boardgames.md]({SITE}/boardgames.md)、[sites.md]({SITE}/sites.md)，以及 `/data/profile.json`、`/data/reading.json`、`/data/chats.json`、`/data/sites.json`、`/data/music.json`、`/data/boardgames.json`、`/data/git_wrapped.json`。",
         f"- 需要完整日志正文时，使用各篇 `/writing/<id>.md` 或 [llms-full.txt]({SITE}/llms-full.txt)。对话不必只依赖 ChatGPT 分享链接（chatgpt.com 在中国大陆可能无法打开）。",
         "- 本站不是 API。只读页面和静态 JSON 可以抓取；不要把页面互动（抽书、主题切换、彩蛋）理解成接口。",
         "- 留言板 API（`/api/messages`）是给人类访客用的。Agent 不得自行发表留言。",
@@ -565,6 +613,8 @@ def build_index_md(profile: dict, reading: dict, chats: list[dict], sites: dict 
             lines.append(f"- {title}：{proj['description']}")
         else:
             lines.append(f"- {title}：{proj.get('note') or '公开仓库无简介，不编造功能说明。'}")
+    lines += ["", "## Git Wrapped 2026", ""]
+    lines += git_wrapped_brief_lines()
     lines += ["", "## 文章 / Writing", ""]
     for chat in chats:
         summary = chat.get("summary") or ""
@@ -606,7 +656,7 @@ def build_index_md(profile: dict, reading: dict, chats: list[dict], sites: dict 
         f"- [llms.txt]({SITE}/llms.txt)",
         f"- [llms-full.txt]({SITE}/llms-full.txt)",
         f"- [sitemap.md]({SITE}/sitemap.md)",
-        f"- 机器可读 JSON：[{SITE}/data/profile.json]({SITE}/data/profile.json)、[reading.json]({SITE}/data/reading.json)、[chats.json]({SITE}/data/chats.json)、[sites.json]({SITE}/data/sites.json)、[music.json]({SITE}/data/music.json)、[boardgames.json]({SITE}/data/boardgames.json)",
+        f"- 机器可读 JSON：[{SITE}/data/profile.json]({SITE}/data/profile.json)、[reading.json]({SITE}/data/reading.json)、[chats.json]({SITE}/data/chats.json)、[sites.json]({SITE}/data/sites.json)、[music.json]({SITE}/data/music.json)、[boardgames.json]({SITE}/data/boardgames.json)、[git_wrapped.json]({SITE}/data/git_wrapped.json)",
         "",
     ]
     return "\n".join(lines)
@@ -952,6 +1002,8 @@ def build_llms_full(profile: dict, reading: dict, chats: list[dict], sites: dict
         desc = proj.get("description") or proj.get("note") or "公开仓库无简介。"
         demo = f"，在线体验：{proj['demo_url']}" if proj.get("demo_url") else ""
         lines.append(f"- [{proj.get('name')}]({proj.get('url')})（{lang}，创建于 {created}{demo}）：{desc}")
+    lines += ["", "## Git Wrapped 2026", ""]
+    lines += git_wrapped_brief_lines()
     lines += ["", "## 即刻动态", ""]
     for post in profile.get("jike_posts") or []:
         when = post.get("relative_time_as_retrieved") or ""
@@ -1035,7 +1087,7 @@ def build_sitemap_md(chats: list[dict]) -> str:
         lines.append(f"- [{chat['title']}]({writing_html_url(chat['id'])})")
         for loc in ("en", "es", "ko", "ja"):
             lines.append(f"- [{chat['title']}]({SITE}/{loc}/writing/{chat['id']})（{loc}）")
-    lines += [f"- [留言板]({SITE}/#guestbook)", f"- [音乐]({SITE}/#music)", f"- [音乐完整报告]({SITE}/music/report)", f"- [桌游]({SITE}/#boardgames)", f"- [推荐网站]({SITE}/#sites)", "", "## Markdown 与文本", ""]
+    lines += [f"- [留言板]({SITE}/#guestbook)", f"- [音乐]({SITE}/#music)", f"- [音乐完整报告]({SITE}/music/report)", f"- [桌游]({SITE}/#boardgames)", f"- [推荐网站]({SITE}/#sites)", f"- [Git Wrapped 2026]({SITE}/#git-wrapped)", "", "## Markdown 与文本", ""]
     for path, title in [
         ("/index.md", "首页"),
         ("/reading.md", "阅读"),
@@ -1061,6 +1113,7 @@ def build_sitemap_md(chats: list[dict]) -> str:
         f"- [music.json]({SITE}/data/music.json)",
         f"- [boardgames.json]({SITE}/data/boardgames.json)",
         f"- [sites.json]({SITE}/data/sites.json)",
+        f"- [git_wrapped.json]({SITE}/data/git_wrapped.json)",
         "",
     ]
     return "\n".join(lines)

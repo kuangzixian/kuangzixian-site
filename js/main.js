@@ -119,7 +119,7 @@
 
   /* scroll reveal + count up + bar fill */
   var revealEls = document.querySelectorAll(
-    ".hero, .hero-stats, .year-progress, .stat-grid, .draw-panel, .now-grid, .fin-grid, .feat-grid, .quote-stage, .note-book, .shelf-filters, .shelf-grid, .article, .thought, .project, .social, .section-head"
+    ".hero, .hero-stats, .year-progress, .stat-grid, .git-wrapped-layout, .git-wrapped-card, .git-wrapped-stats, .git-wrapped-langs, .draw-panel, .now-grid, .fin-grid, .feat-grid, .quote-stage, .note-book, .shelf-filters, .shelf-grid, .article, .thought, .project, .social, .section-head"
   );
   revealEls.forEach(function (el) { el.classList.add("reveal"); });
 

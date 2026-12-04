@@ -262,6 +262,46 @@ section { padding: 28px 0 12px; }
   margin-bottom: 8px;
 }
 
+
+/* git wrapped 2026 */
+#git-wrapped { margin: 0 0 36px; }
+.git-wrapped-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.git-wrapped-card {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #111;
+  text-decoration: none;
+  color: inherit;
+}
+.git-wrapped-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.git-wrapped-card:hover { border-color: var(--accent); }
+.git-wrapped-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.git-wrapped-stats .rstat { min-width: 0; }
+.git-wrapped-stats .rstat-label { overflow-wrap: anywhere; }
+.git-wrapped-langs { margin-top: 16px; }
+.git-wrapped-langs h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+#git-wrapped .git-wrapped-credit { margin: 18px 0 0; }
+
 /* footer */
 .site-footer {
   margin-top: 48px;
@@ -503,6 +543,8 @@ html[lang="zh-CN"] .zh { display: revert; }
 .shelf-more-wrap { text-align: center; margin: 18px 0 0; }
 
 @media (max-width: 860px) {
+  .git-wrapped-layout { grid-template-columns: 1fr; }
+  .git-wrapped-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-stats, .stat-grid { grid-template-columns: 1fr 1fr; }
   .now-grid, .fin-grid, .feat-grid { grid-template-columns: 1fr; }
   .shelf-grid { grid-template-columns: repeat(3, 1fr); }

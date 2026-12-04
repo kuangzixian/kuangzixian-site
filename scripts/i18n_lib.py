@@ -456,6 +456,7 @@ BOOT_SCRIPT = r"""  <script>
       sites: "sites", links: "sites", friends: "sites",
       guestbook: "guestbook",
       profile: "profile", projects: "profile", social: "profile",
+      "git-wrapped": "profile", gitwrapped: "profile", wrapped: "profile",
       ideas: "home"
     };
     var tab = map[raw] || "home";

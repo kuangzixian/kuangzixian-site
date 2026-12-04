@@ -48,6 +48,7 @@
       sites: "sites", links: "sites", friends: "sites",
       guestbook: "guestbook",
       profile: "profile", projects: "profile", social: "profile",
+      "git-wrapped": "profile", gitwrapped: "profile", wrapped: "profile",
       ideas: "home"
     };
     var tab = map[raw] || "home";
@@ -66,6 +67,7 @@
   <link rel="alternate" type="application/json" href="data/boardgames.json" title="Board games">
   <link rel="alternate" type="text/markdown" href="/boardgames.md" title="Markdown board games">
   <link rel="alternate" type="application/json" href="data/sites.json" title="Recommended sites">
+  <link rel="alternate" type="application/json" href="data/git_wrapped.json" title="Git Wrapped 2026">
   <link rel="alternate" type="text/markdown" href="/sites.md" title="Markdown recommended sites">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/qzone.css">
@@ -1853,6 +1855,67 @@
       <div class="project-grid" id="profileProjects"></div>
     </section>
 
+
+    <section id="git-wrapped">
+      <div class="section-head">
+        <h2><span class="zh">2026 年 Git 总结</span><span class="en-only">Git Wrapped 2026</span></h2>
+        <span class="en">Git Wrapped</span>
+      </div>
+      <p class="lede zh">我 2026 年在 GitHub 上的提交记录。卡片和完整结果来自 Git Wrapped。</p>
+      <p class="lede en-only">My 2026 GitHub year in review. The card and full results come from Git Wrapped.</p>
+
+      <div class="git-wrapped-layout">
+        <a class="git-wrapped-card" href="https://git-wrapped.com/profiles/kuangzixian" target="_blank" rel="noopener noreferrer">
+          <img src="images/git-wrapped-2026.png" alt="Git Wrapped 2026 · @kuangzixian" width="1200" height="630" loading="lazy">
+        </a>
+        <div class="git-wrapped-stats">
+            <div class="rstat">
+              <p class="rstat-value" data-count="1816" data-format="comma">1,816</p>
+              <p class="rstat-label zh">提交 · 日均 5.4 次</p>
+              <p class="rstat-label en-only">commits · 5.4 a day</p>
+            </div>
+            <div class="rstat">
+              <p class="rstat-value" data-count="12">12</p>
+              <p class="rstat-label zh">最长连续 · 10/26–11/6</p>
+              <p class="rstat-label en-only">longest streak · Oct 26 – Nov 6</p>
+            </div>
+            <div class="rstat">
+              <p class="rstat-value zh">十一月</p>
+              <p class="rstat-value en-only">November</p>
+              <p class="rstat-label zh">最佳月份 · 408 次</p>
+              <p class="rstat-label en-only">best month · 408 commits</p>
+            </div>
+            <div class="rstat">
+              <p class="rstat-value zh">周一</p>
+              <p class="rstat-value en-only">Monday</p>
+              <p class="rstat-label zh">最佳日 · 406 次</p>
+              <p class="rstat-label en-only">best day · 406 commits</p>
+            </div>
+            <div class="rstat">
+              <p class="rstat-value" data-count="221">221</p>
+              <p class="rstat-label zh">活跃天数</p>
+              <p class="rstat-label en-only">active days</p>
+            </div>
+            <div class="rstat">
+              <p class="rstat-value zh">前 2%</p>
+              <p class="rstat-value en-only">Top 2%</p>
+              <p class="rstat-label">Elite Class</p>
+            </div>
+          </div>
+          <div class="git-wrapped-langs">
+            <h3><span class="zh">常用语言</span><span class="en-only">Languages</span></h3>
+            <div class="bars">
+              <div class="bar-row"><span>TypeScript</span><div class="bar" aria-hidden="true"><span style="width:64%"></span></div><span>64%</span></div>
+              <div class="bar-row"><span>HTML</span><div class="bar" aria-hidden="true"><span style="width:16%"></span></div><span>16%</span></div>
+              <div class="bar-row"><span>JavaScript</span><div class="bar" aria-hidden="true"><span style="width:16%"></span></div><span>16%</span></div>
+              <div class="bar-row"><span>CSS</span><div class="bar" aria-hidden="true"><span style="width:4%"></span></div><span>4%</span></div>
+            </div>
+          </div>
+      </div>
+      <p class="tiny git-wrapped-credit zh">数据来自 <a href="https://git-wrapped.com/profiles/kuangzixian" target="_blank" rel="noopener noreferrer">Git Wrapped</a>。</p>
+      <p class="tiny git-wrapped-credit en-only">Data from <a href="https://git-wrapped.com/profiles/kuangzixian" target="_blank" rel="noopener noreferrer">Git Wrapped</a>.</p>
+    </section>
+
     <section id="social">
       <div class="section-head">
         <h2>社交链接</h2>
@@ -1934,10 +1997,11 @@
           <li class="zh">社交链接只放显示名为「匡子闲」的主页。知乎有 71 条回答、1,301 个赞同，回答列表需要登录才能读取，所以没有逐条列出。</li><li class="en-only">Social links only include profiles with the display name 匡子闲. Zhihu shows 71 answers and 1,301 upvotes; the answer list needs a login to read, so individual answers aren’t listed.</li>
           <li class="zh">读书数据来自微信读书（2026-12-02）。统计数字是官方汇总口径，可能包含公开书架以外的记录；书单、封面、划线和想法只取公开书架，已排除 8 本私密书和「文章收藏」。</li><li class="en-only">Reading data comes from WeChat Reading (2 Dec 2026). Totals are official account-wide figures and may include records not on the public shelf; titles, covers, highlights and notes come from the public shelf only, with 8 private books and the “Articles” entry left out.</li>
           <li class="zh">音乐分析基于网易云歌单「匡子闲喜欢的音乐」的 286 首收藏（导出于 2026-11-17 15:48，Asia/Shanghai），不是播放次数。按「我喜欢的音乐」默认顺序，把第 1 首视为最新收藏。艺人次数按演唱参与计，合作曲会叠加，同一首歌的不同发行不重复计为偏好，不能当作流派占比。12 首推荐的曲目和封面都对照过官方来源。</li><li class="en-only">The music analysis uses 286 saved songs from the NetEase playlist “匡子闲喜欢的音乐” (exported 17 Nov 2026 15:48, Asia/Shanghai), not play counts. Following the default Liked Songs order, #1 is taken as the newest save. Artist counts include collaborations, extra releases of the same song are not counted as extra preference, and the counts are not genre shares. Titles and covers of the 12 recommendations were checked against official sources.</li>
+          <li class="zh">Git 年度总结来自 Git Wrapped（2026-12-04）。统计的是 GitHub 用户 @kuangzixian 在 2026 年的公开活动。卡片已保存在本站，完整页面见 git-wrapped.com。</li><li class="en-only">The Git year in review comes from Git Wrapped (4 Dec 2026) and covers public 2026 activity for the GitHub user @kuangzixian. The card is saved on this site; the full page is at git-wrapped.com.</li>
           <li class="zh">桌游只写公开的人数和类型；推荐网站的介绍摘自各站点自己的公开信息。</li><li class="en-only">Board game entries list only public player counts and genres; site descriptions are taken from each site’s own public pages.</li>
         </ul>
       </details>
-      <p><a href="data/profile.json">profile.json</a> · <a href="data/projects.json">projects.json</a> · <a href="data/reading.json">reading.json</a> · <a href="data/chats.json">chats.json</a> · <a href="data/sites.json">sites.json</a> · <a href="data/music.json">music.json</a> · <a href="data/boardgames.json">boardgames.json</a></p>
+      <p><a href="data/profile.json">profile.json</a> · <a href="data/projects.json">projects.json</a> · <a href="data/reading.json">reading.json</a> · <a href="data/chats.json">chats.json</a> · <a href="data/sites.json">sites.json</a> · <a href="data/music.json">music.json</a> · <a href="data/boardgames.json">boardgames.json</a> · <a href="data/git_wrapped.json">git_wrapped.json</a></p>
       <p><a href="/llms.txt">For AI agents: llms.txt</a></p>
     </div>
   </footer>

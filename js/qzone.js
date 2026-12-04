@@ -19,6 +19,9 @@
     profile: "profile",
     projects: "profile",
     social: "profile",
+    "git-wrapped": "profile",
+    gitwrapped: "profile",
+    wrapped: "profile",
     ideas: "home"
   };
   var SKIN_COLORS = { blue: "#4a9de0", pink: "#ee7aa8", night: "#1b1530" };
