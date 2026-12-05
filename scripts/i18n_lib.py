@@ -454,6 +454,7 @@ BOOT_SCRIPT = r"""  <script>
       music: "music",
       boardgames: "boardgames", games: "boardgames",
       sites: "sites", links: "sites", friends: "sites",
+      guojiadui: "guojiadui", gjd: "guojiadui",
       guestbook: "guestbook",
       profile: "profile", projects: "profile", social: "profile",
       "git-wrapped": "profile", gitwrapped: "profile", wrapped: "profile",
@@ -816,6 +817,7 @@ def apply_section_heads(html: str, loc: str) -> str:
     mapping = [
         ("分类偏好", "category_pref"),
         ("风格时间线", "timeline"),
+        ("国家队动向", "guojiadui_head"),
         ("推荐网站", "sites"),
         ("社交链接", "social"),
         ("笔记与划线", "notes_highlights"),

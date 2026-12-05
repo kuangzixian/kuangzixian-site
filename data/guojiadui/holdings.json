@@ -1,0 +1,317 @@
+{
+  "note": "Hand-maintained. Holdings come from quarterly top-10 float-shareholder disclosures (period end, not real time). Update after each quarterly report season.",
+  "as_of": "2026-09-30",
+  "total": {
+    "value_yi": 43845,
+    "companies": 829,
+    "prev_year_yi": 38144,
+    "source": "wind_q3"
+  },
+  "entities": [
+    {
+      "key": "huijin",
+      "name": "中央汇金（含汇金资管）",
+      "value_yi": 35572
+    },
+    {
+      "key": "nssf",
+      "name": "社保基金",
+      "value_yi": 5571.39
+    },
+    {
+      "key": "csf",
+      "name": "证金公司",
+      "value_yi": 2171.07
+    },
+    {
+      "key": "csfam",
+      "name": "证金资管",
+      "value_yi": 368
+    },
+    {
+      "key": "sasac",
+      "name": "国新/诚通等央企平台",
+      "value_yi": 159.03
+    }
+  ],
+  "stocks": [
+    {
+      "entity": "huijin",
+      "name": "建设银行",
+      "code": "601939",
+      "value_yi": 15800
+    },
+    {
+      "entity": "huijin",
+      "name": "中国银行",
+      "code": "601988",
+      "value_yi": 12700
+    },
+    {
+      "entity": "huijin",
+      "name": "工商银行",
+      "code": "601398",
+      "value_yi": 10300
+    },
+    {
+      "entity": "huijin",
+      "name": "农业银行",
+      "code": "601288",
+      "value_yi": 9792.07
+    },
+    {
+      "entity": "huijin",
+      "name": "中金公司",
+      "code": "601995",
+      "value_yi": 593.04
+    },
+    {
+      "entity": "huijin",
+      "name": "新华保险",
+      "code": "601336",
+      "value_yi": 550.84
+    },
+    {
+      "entity": "huijin",
+      "name": "中信建投",
+      "code": "601066",
+      "value_yi": 549.51
+    },
+    {
+      "entity": "huijin",
+      "name": "中国平安",
+      "code": "601318",
+      "value_yi": 250.62,
+      "holder": "汇金资管"
+    },
+    {
+      "entity": "huijin",
+      "name": "申万宏源",
+      "code": "000166",
+      "value_yi": 219.9
+    },
+    {
+      "entity": "huijin",
+      "name": "中国银行",
+      "code": "601988",
+      "value_yi": 121.81,
+      "holder": "汇金资管"
+    },
+    {
+      "entity": "nssf",
+      "name": "农业银行",
+      "code": "601288",
+      "value_yi": 1639.41
+    },
+    {
+      "entity": "nssf",
+      "name": "工商银行",
+      "code": "601398",
+      "value_yi": 1021.06
+    },
+    {
+      "entity": "csf",
+      "name": "中国银行",
+      "code": "601988",
+      "value_yi": 534.44
+    },
+    {
+      "entity": "csf",
+      "name": "建设银行",
+      "code": "601939",
+      "value_yi": 242.13
+    },
+    {
+      "entity": "csf",
+      "name": "中国神华",
+      "code": "601088",
+      "value_yi": 208.74
+    },
+    {
+      "entity": "csf",
+      "name": "工商银行",
+      "code": "601398",
+      "value_yi": 200.06
+    },
+    {
+      "entity": "csf",
+      "name": "中国人寿",
+      "code": "601628",
+      "value_yi": 186.1
+    },
+    {
+      "entity": "csf",
+      "name": "交通银行",
+      "code": "601328",
+      "value_yi": 146.6
+    },
+    {
+      "entity": "csf",
+      "name": "农业银行",
+      "code": "601288",
+      "value_yi": 128.44
+    },
+    {
+      "entity": "csf",
+      "name": "美的集团",
+      "code": "000333",
+      "value_yi": 113.49
+    }
+  ],
+  "etf_holdings_2025": {
+    "as_of": "2025-12-31",
+    "huijin_yi": 7973.22,
+    "huijin_am_yi": 7289.86,
+    "total_yi": 15400,
+    "source": "wind_2025"
+  },
+  "estimates": [
+    {
+      "who": "瑞银",
+      "value": "6000–7000亿",
+      "scope": "2026下半年 宽基ETF净买入",
+      "who_en": "UBS",
+      "who_es": "UBS",
+      "who_ko": "UBS",
+      "who_ja": "UBS",
+      "value_en": "¥600–700bn",
+      "value_es": "600–700 mil M¥",
+      "value_ko": "6000–7000억 위안",
+      "value_ja": "6000–7000億元",
+      "scope_en": "H2 2026, broad-based ETF net buying",
+      "scope_es": "2.º semestre 2026, compras netas de ETF",
+      "scope_ko": "2026년 하반기 광범위 ETF 순매수",
+      "scope_ja": "2026年下半期 広範ETFの純買い"
+    },
+    {
+      "who": "中信建投",
+      "value": "6711.89亿",
+      "scope": "近两月 21只宽基ETF净流入",
+      "who_en": "CSC Securities",
+      "who_es": "CSC Securities",
+      "who_ko": "중신건투",
+      "who_ja": "中信建投",
+      "value_en": "¥671.2bn",
+      "value_es": "671,2 mil M¥",
+      "value_ko": "6711.89억 위안",
+      "value_ja": "6711.89億元",
+      "scope_en": "Last two months, 21 broad-based ETFs",
+      "scope_es": "Últimos dos meses, 21 ETF amplios",
+      "scope_ko": "최근 2개월, 광범위 ETF 21종",
+      "scope_ja": "直近2か月 広範ETF21本"
+    },
+    {
+      "who": "大摩",
+      "value": ">1000亿美元",
+      "scope": "10月中以来回补",
+      "who_en": "Morgan Stanley",
+      "who_es": "Morgan Stanley",
+      "who_ko": "모건스탠리",
+      "who_ja": "モルガン・スタンレー",
+      "value_en": ">$100bn",
+      "value_es": ">100 mil M$",
+      "value_ko": "1000억 달러 이상",
+      "value_ja": "1000億ドル超",
+      "scope_en": "Buying since mid-October",
+      "scope_es": "Compras desde mediados de octubre",
+      "scope_ko": "10월 중순 이후 매수",
+      "scope_ja": "10月中旬以降の買い"
+    },
+    {
+      "who": "汇金二季报",
+      "value": "≈1900–2100亿",
+      "scope": "2025年4月一轮 宽基ETF",
+      "who_en": "Huijin Q2 fund reports",
+      "who_es": "Informes T2 de Huijin",
+      "who_ko": "후이진 2분기 보고",
+      "who_ja": "匯金 第2四半期報告",
+      "value_en": "≈¥190–210bn",
+      "value_es": "≈190–210 mil M¥",
+      "value_ko": "약 1900–2100억 위안",
+      "value_ja": "約1900–2100億元",
+      "scope_en": "April 2025 round, broad-based ETFs",
+      "scope_es": "Ronda de abril de 2025, ETF amplios",
+      "scope_ko": "2025년 4월 매수, 광범위 ETF",
+      "scope_ja": "2025年4月の買い 広範ETF"
+    },
+    {
+      "who": "国新/诚通",
+      "value": ">500亿 / 近百亿",
+      "scope": "截至2025-07-19 自述",
+      "who_en": "Guoxin / Chengtong",
+      "who_es": "Guoxin / Chengtong",
+      "who_ko": "궈신 / 청퉁",
+      "who_ja": "国新 / 誠通",
+      "value_en": ">¥50bn / ≈¥10bn",
+      "value_es": ">50 mil M¥ / ≈10 mil M¥",
+      "value_ko": "500억 이상 / 약 100억 위안",
+      "value_ja": "500億超 / 約100億元",
+      "scope_en": "Self-reported, to 2025-07-19",
+      "scope_es": "Datos propios, hasta 19-07-2025",
+      "scope_ko": "자체 발표, 2025-07-19까지",
+      "scope_ja": "自社発表、2025-07-19まで"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sse",
+      "title": "上交所 ETF 规模（每日份额）",
+      "url": "https://www.sse.com.cn/market/funddata/volumn/etfvolumn/"
+    },
+    {
+      "id": "szse",
+      "title": "深交所 基金规模（每日份额）",
+      "url": "https://www.szse.cn/market/fund/volume/etf/index.html"
+    },
+    {
+      "id": "nav",
+      "title": "天天基金 历史净值",
+      "url": "https://fundf10.eastmoney.com/jjjz_510300.html"
+    },
+    {
+      "id": "wind_q3",
+      "title": "Wind：国家队三季度末持股市值约43845亿（深圳商报·读创）",
+      "url": "https://finance.eastmoney.com/a/202611023918794429.html"
+    },
+    {
+      "id": "hexun",
+      "title": "和讯：国家队4.38万亿持仓，谁在守、谁在调",
+      "url": "https://www.ifeed.cc/articles/bc897be1-b914-420f-aedd-83de7c13cee1"
+    },
+    {
+      "id": "stocks",
+      "title": "国家队持股明细（三季报前十大流通股东）",
+      "url": "https://heibaizj.com/institutions?market=cn&view=smart"
+    },
+    {
+      "id": "caijing",
+      "title": "财经：A股下探3600点，国家队买了谁",
+      "url": "https://www.21jingji.com/article/20261103/herald/890497ddb94b30a65e4a8c8e66a51a75.html"
+    },
+    {
+      "id": "wind_2025",
+      "title": "华尔街见闻：2025年末国家队持有ETF逾1.54万亿",
+      "url": "https://finance.sina.com.cn/roll/2026-04-23/doc-inhvmvzq3828372.shtml"
+    },
+    {
+      "id": "stcn",
+      "title": "证券时报：股票ETF两月吸金近7900亿（瑞银、中信建投）",
+      "url": "https://www.163.com/dy/article/LD76ULPP05568W0A.html"
+    },
+    {
+      "id": "wind_1127",
+      "title": "东方财富转载 Wind：11-27 单日ETF净流入",
+      "url": "https://finance.eastmoney.com/a/202611303942827810.html"
+    },
+    {
+      "id": "wscn",
+      "title": "华尔街见闻：汇金2025年4月约1500亿",
+      "url": "https://wallstreetcn.com/articles/3751494"
+    },
+    {
+      "id": "yicai",
+      "title": "第一财经：国新/诚通增持",
+      "url": "https://www.yicai.com/news/103422214.html"
+    }
+  ]
+}

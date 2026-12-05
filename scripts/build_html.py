@@ -434,6 +434,7 @@ def tabs_html(current: str) -> str:
         ("music", "/#music", "音乐", "Music"),
         ("boardgames", "/#boardgames", "桌游", "Games"),
         ("sites", "/#sites", "推荐网站", "Sites"),
+        ("guojiadui", "/#guojiadui", "国家队", "State funds"),
         ("guestbook", "/#guestbook", "留言板", "Guestbook"),
         ("profile", "/#profile", "个人档", "Profile"),
     ]

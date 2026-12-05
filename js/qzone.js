@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var TAB_IDS = ["home", "writing", "reading", "music", "boardgames", "sites", "guestbook", "profile"];
+  var TAB_IDS = ["home", "writing", "reading", "music", "boardgames", "sites", "guojiadui", "guestbook", "profile"];
   var HASH_MAP = {
     "": "home",
     top: "home",
@@ -15,6 +15,8 @@
     sites: "sites",
     links: "sites",
     friends: "sites",
+    guojiadui: "guojiadui",
+    gjd: "guojiadui",
     guestbook: "guestbook",
     profile: "profile",
     projects: "profile",

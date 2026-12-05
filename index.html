@@ -46,6 +46,7 @@
       music: "music",
       boardgames: "boardgames", games: "boardgames",
       sites: "sites", links: "sites", friends: "sites",
+      guojiadui: "guojiadui", gjd: "guojiadui",
       guestbook: "guestbook",
       profile: "profile", projects: "profile", social: "profile",
       "git-wrapped": "profile", gitwrapped: "profile", wrapped: "profile",
@@ -71,6 +72,7 @@
   <link rel="alternate" type="text/markdown" href="/sites.md" title="Markdown recommended sites">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/qzone.css">
+  <link rel="stylesheet" href="css/guojiadui.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -216,6 +218,7 @@
         <a class="qz-tab" role="tab" data-tab="music" href="#music" aria-controls="music"><span class="zh">音乐</span><span class="en-only">Music</span></a>
         <a class="qz-tab" role="tab" data-tab="boardgames" href="#boardgames" aria-controls="boardgames"><span class="zh">桌游</span><span class="en-only">Games</span></a>
         <a class="qz-tab" role="tab" data-tab="sites" href="#sites" aria-controls="sites"><span class="zh">推荐网站</span><span class="en-only">Sites</span></a>
+        <a class="qz-tab" role="tab" data-tab="guojiadui" href="#guojiadui" aria-controls="guojiadui"><span class="zh">国家队</span><span class="en-only">State funds</span></a>
         <a class="qz-tab" role="tab" data-tab="guestbook" href="#guestbook" aria-controls="guestbook"><span class="zh">留言板</span><span class="en-only">Guestbook</span></a>
         <a class="qz-tab" role="tab" data-tab="profile" href="#profile" aria-controls="profile"><span class="zh">个人档</span><span class="en-only">Profile</span></a>
       </nav>
@@ -1812,6 +1815,20 @@
       </div>
     </section>
 
+        <section id="guojiadui" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>国家队动向</h2>
+        <span class="en">China state funds</span>
+      </div>
+      <p class="lede gjd-lede zh">每日宽基 ETF 份额变化 × 净值估算，非官方数据。</p>
+      <p class="lede gjd-lede en-only">Estimated from daily ETF share changes × NAV. Not official data.</p>
+      <div id="gjdApp" class="gjd" aria-live="polite">
+        <p class="gjd-loading zh">图表加载中…</p>
+        <p class="gjd-loading en-only">Loading charts…</p>
+      </div>
+      <noscript><p class="gjd-loading">JavaScript is required for the charts. Data: <a href="data/guojiadui/flows.json">flows.json</a> · <a href="data/guojiadui/holdings.json">holdings.json</a></p></noscript>
+    </section>
+
         <section id="writing" class="tab-panel" role="tabpanel">
       <div class="section-head">
         <h2>日志</h2>
@@ -2028,5 +2045,6 @@
   <script src="js/visits.js"></script>
   <script src="js/sites.js"></script>
   <script src="js/boardgames.js"></script>
+  <script src="js/guojiadui.js"></script>
 </body>
 </html>

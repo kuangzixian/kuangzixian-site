@@ -872,6 +872,13 @@
       "es": "匡子闲 · Traducción de kuang a partir del ensayo original de Dan Koe. Los enlaces al original están al final de la página.",
       "ko": "匡子闲 · Dan Koe 원문을 kuang이 번역했습니다. 원문 링크는 글 끝에 있습니다.",
       "ja": "匡子闲 · Dan Koe の原文を kuang が翻訳しました。原文リンクはページ末尾にあります。"
+    },
+    "guojiadui_head": {
+      "zh": "国家队动向",
+      "en": "State fund flows",
+      "es": "Flujos de fondos estatales",
+      "ko": "국가대 동향",
+      "ja": "国家隊の動き"
     }
   },
   "pairs": [
@@ -2470,6 +2477,27 @@
       "es": "El resumen anual de Git proviene de Git Wrapped (4 dic 2026) y cubre la actividad pública de 2026 del usuario de GitHub @kuangzixian. La tarjeta está guardada en este sitio; la página completa está en git-wrapped.com.",
       "ko": "Git 연말 결산은 Git Wrapped(2026년 12월 4일)에서 가져왔으며, GitHub 사용자 @kuangzixian의 2026년 공개 활동을 다룹니다. 카드는 이 사이트에 저장되어 있고, 전체 페이지는 git-wrapped.com에서 볼 수 있습니다.",
       "ja": "Git の年間まとめは Git Wrapped（2026年12月4日）からのもので、GitHub ユーザー @kuangzixian の 2026 年の公開活動を対象にしています。カードはこのサイトに保存してあり、詳しいページは git-wrapped.com にあります。"
+    },
+    {
+      "zh": "国家队",
+      "en": "State funds",
+      "es": "Fondos estatales",
+      "ko": "국가대",
+      "ja": "国家隊"
+    },
+    {
+      "zh": "每日宽基 ETF 份额变化 × 净值估算，非官方数据。",
+      "en": "Estimated from daily ETF share changes × NAV. Not official data.",
+      "es": "Estimación a partir del cambio diario de participaciones de ETF × valor liquidativo. No son datos oficiales.",
+      "ko": "광범위 지수 ETF의 일별 좌수 변화 × 순자산가치로 추정. 공식 데이터가 아닙니다.",
+      "ja": "広範指数ETFの日次口数変化 × 基準価額による推計。公式データではありません。"
+    },
+    {
+      "zh": "图表加载中…",
+      "en": "Loading charts…",
+      "es": "Cargando gráficos…",
+      "ko": "차트 불러오는 중…",
+      "ja": "グラフを読み込み中…"
     }
   ]
 }
