@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 
 INCLUDE_FILES = ("index.html", "chat.html")
-INCLUDE_DIRS = ("css", "js", "data", "images", "music")
+INCLUDE_DIRS = ("css", "js", "data", "images", "music", "trips")
 SKIP_NAMES = {".DS_Store"}
 
 REPORT_CREDIT_MARK = "music-report-powered"
