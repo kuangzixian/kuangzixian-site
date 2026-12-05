@@ -1,501 +1,475 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>洛阳三日游｜常州北出发</title>
-  <meta name="description" content="常州北到洛阳龙门的三日行程：直达高铁、每天路线、住宿和吃、预算与预约提醒。每人约 2,000–2,400 元。">
-  <link rel="canonical" href="https://kuangzixian.pages.dev/trips/luoyang/">
-  <meta name="theme-color" content="#9c3b2e">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%239c3b2e'/%3E%3Cpath d='M9 31V19.5c0-6.2 4.9-11.2 11-11.2s11 5 11 11.2V31' fill='none' stroke='%23f6e7c9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
-  <style>
-    :root {
-      --bg: #f4efe6;
-      --paper: #fffaf3;
-      --ink: #2a241c;
-      --muted: #6b6156;
-      --line: #e4d8c8;
-      --accent: #9c3b2e;
-      --accent-soft: #f3e4d8;
-      --gold: #b08a4e;
-      --warn-bg: #f8ead4;
-      --warn-ink: #6a3a12;
-      --tag-bg: #efe4d4;
-      --shadow: 0 1px 2px rgba(42, 36, 28, .04), 0 8px 24px rgba(42, 36, 28, .06);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 420px at 50% -80px, #fbe9d6 0%, transparent 70%),
-        var(--bg);
-      font: 16px/1.75 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-    a:hover { color: #7e2c22; }
-    .wrap {
-      width: min(42rem, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 1.25rem 0 3.5rem;
-    }
-    .hero {
-      padding: 1.1rem 0 1.4rem;
-    }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      color: var(--accent);
-      font-size: .78rem;
-      letter-spacing: .16em;
-      font-weight: 600;
-    }
-    .kicker svg { width: 1rem; height: 1rem; flex: none; }
-    h1 {
-      margin: .45rem 0 .35rem;
-      font-size: clamp(1.85rem, 6vw, 2.4rem);
-      line-height: 1.2;
-      letter-spacing: .04em;
-      font-weight: 700;
-    }
-    .route {
-      margin: 0 0 1rem;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-    }
-    .fact {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      padding: .35rem .75rem;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      border-radius: 999px;
-      font-size: .92rem;
-      color: var(--ink);
-    }
-    .fact b { font-weight: 650; color: var(--accent); }
-    nav.toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin: 1.15rem 0 0;
-    }
-    nav.toc a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .82rem;
-      padding: .28rem .7rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255,250,243,.7);
-    }
-    nav.toc a:hover { color: var(--accent); border-color: #d8b9a8; }
-    .card, .day, .budget, .warns, .stay {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
-    .card { padding: 1.1rem 1.15rem 1.2rem; }
-    h2 {
-      margin: 1.85rem 0 .75rem;
-      font-size: 1.18rem;
-      letter-spacing: .08em;
-      font-weight: 700;
-    }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: .6rem;
-      margin: 0 0 1rem;
-    }
-    .metric {
-      background: var(--accent-soft);
-      border-radius: 12px;
-      padding: .7rem .55rem .65rem;
-      text-align: center;
-    }
-    .metric strong {
-      display: block;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: .02em;
-    }
-    .metric span {
-      display: block;
-      margin-top: .15rem;
-      font-size: .72rem;
-      color: var(--muted);
-    }
-    .train {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .8rem;
-      padding: .85rem .95rem;
-      border-radius: 12px;
-      background: #2a241c;
-      color: #f6efe4;
-    }
-    .train .from, .train .to { font-weight: 700; font-size: 1.2rem; letter-spacing: .04em; }
-    .train .mid {
-      flex: 1;
-      text-align: center;
-      font-size: .78rem;
-      color: #d8c7ae;
-    }
-    .train .mid b { display: block; color: #f3e4c8; font-weight: 650; margin-bottom: .1rem; }
-    p.note, p.lead {
-      margin: .85rem 0 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-    p.lead { color: var(--ink); }
-    .timeline { display: flex; flex-direction: column; gap: .85rem; }
-    .day { padding: 1rem 1.05rem 1.05rem 1.05rem; position: relative; }
-    .day-head {
-      display: flex;
-      align-items: baseline;
-      gap: .65rem;
-      margin-bottom: .55rem;
-    }
-    .num {
-      flex: none;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fffaf3;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: .95rem;
-    }
-    .day h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: .06em;
-    }
-    .slots { margin: 0; padding: 0; list-style: none; }
-    .slots li {
-      display: grid;
-      grid-template-columns: 3.1rem 1fr;
-      gap: .55rem 0.7rem;
-      padding: .45rem 0;
-      border-top: 1px dashed var(--line);
-    }
-    .slots li:first-child { border-top: 0; }
-    .when {
-      color: var(--gold);
-      font-weight: 650;
-      font-size: .88rem;
-      padding-top: .1rem;
-    }
-    .what { min-width: 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: .28rem; margin-top: .35rem; }
-    .tag {
-      display: inline-block;
-      padding: .05rem .45rem;
-      border-radius: 999px;
-      background: var(--tag-bg);
-      color: var(--accent);
-      font-size: .75rem;
-      letter-spacing: .04em;
-      font-weight: 600;
-    }
-    .route-line {
-      margin: .15rem 0 0;
-      padding: .55rem .7rem;
-      background: #f7f1e8;
-      border-radius: 10px;
-      font-size: .92rem;
-      color: #3c342b;
-    }
-    .stay { padding: 1.1rem 1.15rem; }
-    .stay h3 {
-      margin: 0 0 .35rem;
-      font-size: .95rem;
-      letter-spacing: .1em;
-      color: var(--accent);
-    }
-    .stay h3 + p { margin-top: 0; }
-    .stay p { margin: 0 0 .9rem; }
-    .stay p:last-child { margin-bottom: 0; }
-    .budget { overflow: hidden; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .98rem;
-    }
-    th, td { padding: .7rem 1.1rem; text-align: left; vertical-align: top; }
-    th { font-size: .78rem; color: var(--muted); font-weight: 650; letter-spacing: .08em; border-bottom: 1px solid var(--line); }
-    td { border-top: 1px solid var(--line); }
-    td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
-    tr.total td {
-      background: var(--accent);
-      color: #fffaf3;
-      font-size: 1.05rem;
-      border-top: 0;
-      font-weight: 700;
-    }
-    .warns { padding: 0; overflow: hidden; border-color: #e5c79a; background: var(--warn-bg); }
-    .warns li {
-      list-style: none;
-      margin: 0;
-      padding: .95rem 1.15rem .95rem 2.7rem;
-      position: relative;
-      border-top: 1px solid #ebdbb8;
-      color: var(--warn-ink);
-    }
-    .warns li:first-child { border-top: 0; }
-    .warns li::before {
-      content: "";
-      position: absolute;
-      left: 1.05rem;
-      top: 1.15rem;
-      width: .95rem;
-      height: .95rem;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.4 15 14H1L8 1.4z' fill='%239c3b2e'/%3E%3Cpath d='M8 6.2v3.3M8 11.4h.01' stroke='%23fffaf3' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
-    }
-    footer {
-      margin-top: 2.2rem;
-      color: var(--muted);
-      font-size: .82rem;
-      text-align: center;
-    }
-    footer a { color: inherit; }
-    @media (max-width: 560px) {
-      .wrap { width: min(42rem, calc(100% - 1.4rem)); }
-      body { font-size: 16px; }
-      .metrics { grid-template-columns: 1fr; }
-      .metric { display: flex; align-items: baseline; justify-content: space-between; text-align: left; padding: .65rem .85rem; }
-      .metric span { margin: 0; }
-      .train { flex-direction: column; align-items: flex-start; gap: .35rem; }
-      .train .mid { text-align: left; }
-      .slots li { grid-template-columns: 2.6rem 1fr; }
-      th, td { padding: .65rem .85rem; }
-    }
-    @media (min-width: 561px) {
-      .stay-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: .85rem;
-      }
-      .stay-grid .stay h3 { margin-top: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洛阳三日游｜常州北出发</title>
+<meta name="description" content="常州北到洛阳龙门的三日行程：直达高铁、每天路线、洛阳必吃、住宿、预算与预约提醒。每人约 2,000–2,400 元。">
+<link rel="canonical" href="https://kuangzixian.pages.dev/trips/luoyang/">
+<meta name="theme-color" content="#7a1417">
+<meta property="og:title" content="洛阳三日游｜常州北出发">
+<meta property="og:description" content="直达高铁、三天路线、洛阳必吃、预算与预约提醒。每人约 2,000–2,400 元。">
+<meta property="og:image" content="https://kuangzixian.pages.dev/trips/luoyang/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%239c3b2e'/%3E%3Cpath d='M9 31V19.5c0-6.2 4.9-11.2 11-11.2s11 5 11 11.2V31' fill='none' stroke='%23f6e7c9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{
+  --red:#a8232b; --red-d:#7a1417; --red-dd:#4a0b0e; --gold:#c9a15b; --gold-l:#ecd9ae;
+  --cream:#fbf5ea; --paper:#fffdf8; --ink:#2b1b17; --muted:#74645c; --line:#eadfcb;
+  --warn:#fff1d6; --warn-line:#e9c27a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(74,11,14,.06),0 10px 28px rgba(74,11,14,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--red);text-underline-offset:.18em}
+.wrap{width:min(50rem,calc(100% - 2.2rem));margin:0 auto}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.25}
+
+/* hero */
+.hero{position:relative;min-height:min(72vh,36rem);display:flex;align-items:flex-end;color:#fff;background:#120807;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 86%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(18,8,7,.55) 0%,rgba(18,8,7,0) 34%,rgba(18,8,7,.25) 58%,rgba(46,10,12,.92) 100%)}
+.hero .wrap{padding:0 0 2.1rem}
+.eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.8);display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.32em;color:var(--gold-l);margin-bottom:.7rem}
+.eyebrow::before{content:"";width:1.8rem;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(3rem,15vw,5.6rem);font-weight:900;letter-spacing:.08em;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+.hero .route{margin:.5rem 0 1.15rem;font-size:1.08rem;letter-spacing:.12em;color:#f6e7c9}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.38rem .85rem;border-radius:999px;font-size:.9rem;background:rgba(255,253,248,.14);border:1px solid rgba(236,217,174,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip b{color:var(--gold-l);font-weight:700}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(251,245,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:.35rem;overflow-x:auto;padding:.55rem 0;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{flex:none;text-decoration:none;color:var(--red-d);font-size:.9rem;font-weight:600;padding:.28rem .85rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
+nav.top a.w{background:var(--red);border-color:var(--red);color:#fff}
+
+section{padding:2.6rem 0 .4rem}
+.sec-h{display:flex;align-items:baseline;gap:.7rem;margin-bottom:1.05rem}
+.sec-h h2{font-size:1.6rem;font-weight:900;letter-spacing:.1em;color:var(--red-d)}
+.sec-h small{font-size:.8rem;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);align-self:center}
+
+/* warnings */
+.alerts{display:grid;gap:.75rem}
+.alert{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .8rem;padding:1rem 1.05rem;border-radius:16px;background:var(--warn);border:1px solid var(--warn-line);border-left:6px solid var(--red);box-shadow:var(--shadow)}
+.alert .n{grid-row:span 2;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 1.15rem/1 var(--serif)}
+.alert h3{font-size:1.08rem;color:var(--red-d)}
+.alert p{margin:.15rem 0 0;color:#5a3a16;font-size:.97rem}
+.alert mark{background:#ffe08a;color:var(--red-dd);padding:0 .25em;border-radius:4px;font-weight:700}
+
+/* transport */
+.ticket{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.ticket-top{background:linear-gradient(135deg,var(--red-d),var(--red));color:#fff;padding:1.15rem 1.2rem}
+.ticket-top .lbl{font-size:.78rem;letter-spacing:.22em;color:var(--gold-l)}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;margin-top:.45rem}
+.leg .t{font:900 2rem/1.1 var(--serif);letter-spacing:.02em}
+.leg .s{font-size:.88rem;color:#f6e7c9;margin-top:.15rem}
+.leg .r{text-align:right}
+.leg .mid{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--gold-l);font-size:.75rem}
+.leg .mid i{display:block;width:3.2rem;height:2px;background:repeating-linear-gradient(90deg,var(--gold-l) 0 6px,transparent 6px 10px)}
+.ticket-cut{position:relative;height:0;border-top:2px dashed var(--line)}
+.ticket-cut::before,.ticket-cut::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--cream)}
+.ticket-cut::before{left:-10px}.ticket-cut::after{right:-10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:1rem .4rem .6rem}
+.stats div{padding:0 .3rem}
+.stats strong{display:block;font:900 1.08rem/1.3 var(--serif);color:var(--red-d);white-space:nowrap}
+.stats span{font-size:.78rem;color:var(--muted)}
+.ticket p{margin:0;padding:.35rem 1.2rem 1.05rem;font-size:.95rem}
+.ticket p.small{color:var(--muted);font-size:.86rem;padding-top:0}
+
+/* days */
+.day{margin-top:1.6rem}
+.day-h{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.1rem;border-radius:18px 18px 0 0;background:linear-gradient(135deg,var(--red-d),var(--red));color:#fff}
+.day-h .d{font:900 1.9rem/1 var(--serif);color:var(--gold-l)}
+.day-h .d small{display:block;font:700 .62rem/1.2 var(--sans);letter-spacing:.25em;color:var(--gold);margin-bottom:.15rem}
+.day-h h3{font-size:1.25rem;letter-spacing:.08em}
+.day-h p{margin:.1rem 0 0;font-size:.85rem;color:#f3dcc0}
+.day-body{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:1.1rem 1.1rem .4rem;box-shadow:var(--shadow)}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:.5rem;top:.5rem;bottom:.8rem;width:2px;background:linear-gradient(var(--gold),var(--gold-l))}
+.tl>li{position:relative;padding:0 0 1.35rem 1.9rem}
+.tl>li::before{content:"";position:absolute;left:0;top:.35rem;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--paper);border:3px solid var(--red)}
+.when{font-size:.78rem;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.what{font-size:1.04rem;font-weight:700;margin:.05rem 0 .1rem}
+.what+p,.tl p{margin:.15rem 0 0;font-size:.96rem;color:#51413a}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0}
+.tag{font-size:.78rem;font-weight:700;padding:.12rem .6rem;border-radius:999px;background:#f8e6e0;color:var(--red-d);border:1px solid #efc9bf}
+.tag.g{background:#fbf0d4;color:#7b5a14;border-color:#ecd49a}
+.tag.f{background:#e6f1e3;color:#2f5d2a;border-color:#c5ddc0}
+figure{margin:.65rem 0 0;position:relative;border-radius:14px;overflow:hidden;background:#e9dcc3;box-shadow:0 6px 18px rgba(74,11,14,.16)}
+figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .85rem .55rem;color:#fff;font-size:.88rem;font-weight:700;letter-spacing:.06em;background:linear-gradient(transparent,rgba(30,8,8,.78))}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.65rem}
+.pair figure{margin:0}
+.pair figure img{aspect-ratio:4/3}
+.route-line{margin:.6rem 0 0;padding:.7rem .85rem;border-radius:12px;background:#fbf0d4;border:1px solid #ecd49a;font-size:.93rem;color:#5b4210;line-height:1.9}
+.route-line em{font-style:normal;color:var(--red);font-weight:800;padding:0 .2em}
+.route-line small{display:block;color:#7a6330;font-size:.82rem;margin-top:.1rem}
+
+/* food */
+.lead{margin:-.2rem 0 1rem;color:var(--muted);font-size:.97rem}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.dish .ph{position:relative;background:#eadcc2}
+.dish .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.badge{position:absolute;left:.5rem;top:.5rem;font-size:.68rem;font-weight:800;padding:.08rem .5rem;border-radius:999px;background:rgba(255,253,248,.92);color:var(--red-d);letter-spacing:.06em}
+.badge.ill{background:rgba(74,11,14,.82);color:var(--gold-l)}
+.dish h3{font-size:1.05rem;color:var(--red-d);padding:.65rem .8rem 0;letter-spacing:.04em}
+.dish p{margin:.2rem 0 0;padding:0 .8rem .8rem;font-size:.86rem;line-height:1.6;color:#51413a}
+.dish.wide{grid-column:1/-1}
+.dish.row{grid-column:1/-1;flex-direction:row}
+.dish.row .ph{flex:0 0 46%}
+.dish.row .ph img{height:100%;aspect-ratio:auto}
+.dish.row .tx{flex:1;display:flex;flex-direction:column;justify-content:center;padding:.4rem 0}
+.dish.wide .ph img{aspect-ratio:16/9;object-position:50% 40%}
+.sub{font:900 1.2rem/1.3 var(--serif);color:var(--red-d);margin:2rem 0 .3rem;letter-spacing:.08em}
+.places{display:grid;gap:.6rem;margin-top:.7rem}
+.place{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.8rem .95rem;box-shadow:0 1px 2px rgba(74,11,14,.05)}
+.place .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .6rem}
+.place .nm b{font:900 1.05rem/1.3 var(--serif);color:var(--ink)}
+.area{font-size:.76rem;font-weight:800;padding:.05rem .55rem;border-radius:999px;background:var(--red);color:#fff;letter-spacing:.04em}
+.area.xg{background:#8a5a14}
+.place .ad{margin:.25rem 0 0;font-size:.88rem;color:var(--muted)}
+.place .eat{margin:.15rem 0 0;font-size:.93rem}
+.place .eat span{color:var(--red-d);font-weight:700}
+sup{font-size:.68em;color:var(--gold);font-weight:800;margin-left:.1em}
+.note{margin:.85rem 0 0;padding:.75rem .9rem;border-radius:12px;background:var(--warn);border:1px solid var(--warn-line);font-size:.9rem;color:#5a3a16}
+.note b{color:var(--red-d)}
+
+/* stay */
+.two{display:grid;gap:.75rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.card h3{font-size:1.1rem;color:var(--red-d);display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.card h3 .ic{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 .95rem/1 var(--serif)}
+.card p{margin:.3rem 0 0;font-size:.96rem}
+.card .no{color:var(--red);font-weight:700}
+
+/* budget */
+.total{background:linear-gradient(135deg,var(--red-d),var(--red));color:#fff;border-radius:20px;padding:1.2rem 1.2rem 1.25rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.total::after{content:"洛";position:absolute;right:-.5rem;bottom:-2.6rem;font:900 9rem/1 var(--serif);color:rgba(236,217,174,.12)}
+.total .l{font-size:.8rem;letter-spacing:.22em;color:var(--gold-l)}
+.total .v{font:900 clamp(1.5rem,7.2vw,2.5rem)/1.2 var(--serif);margin:.2rem 0 .8rem;white-space:nowrap}
+.total .v small{font-size:.9rem;font-weight:600;margin-left:.3rem;color:#f6e7c9;font-family:var(--sans)}
+.bar{display:flex;height:.85rem;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.18);position:relative;z-index:1}
+.bar i{display:block;height:100%}
+.bud{margin:.9rem 0 0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.bud li{display:grid;grid-template-columns:.8rem 1fr auto;align-items:center;gap:.7rem;padding:.8rem 1rem;border-top:1px solid var(--line)}
+.bud li:first-child{border-top:0}
+.bud .dot{width:.8rem;height:.8rem;border-radius:50%}
+.bud .nm small{display:block;color:var(--muted);font-size:.8rem}
+.bud .am{font:900 1.02rem/1.2 var(--serif);white-space:nowrap;text-align:right;color:var(--red-d)}
+.foot-note{font-size:.8rem;color:var(--muted);margin:.5rem .2rem 0}
+
+/* footer */
+footer{margin-top:3rem;background:var(--red-dd);color:#e9d7bd;padding:2rem 0 3rem;font-size:.82rem;line-height:1.75}
+footer h4{font:900 .95rem/1.4 var(--serif);letter-spacing:.14em;color:var(--gold-l);margin:1.2rem 0 .4rem}
+footer h4:first-child{margin-top:0}
+footer ul{margin:0;padding:0;list-style:none}
+footer li{padding:.12rem 0}
+footer a{color:var(--gold-l)}
+footer .back{margin-top:1.4rem}
+
+@media(min-width:620px){
+  .dishes{grid-template-columns:repeat(3,1fr)}
+  .dish.wide,.dish.row{grid-column:span 3}
+  .dish.wide .ph img{aspect-ratio:21/9}
+  .two{grid-template-columns:1fr 1fr}
+  .alerts{grid-template-columns:1fr}
+  figure img{aspect-ratio:16/9}
+  .pair figure img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+
+<header class="hero">
+  <img src="img/hero.webp" width="1600" height="1067" alt="夜色中亮灯的洛阳应天门" fetchpriority="high" decoding="async">
   <div class="wrap">
-    <header class="hero">
-      <div class="kicker">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6c3.4 0 6.2 2.5 6.2 6.1 0 3.8-4.3 7-6.2 7s-6.2-3.2-6.2-7c0-3.6 2.8-6.1 6.2-6.1Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="7.5" r="1.5" fill="currentColor"/></svg>
-        旅游攻略
-      </div>
-      <h1>洛阳三日游</h1>
-      <p class="route">常州北 → 洛阳龙门</p>
-      <div class="facts">
-        <span class="fact">日期 <b>待定</b></span>
-        <span class="fact">约 <b>2,000–2,400 元</b>/人</span>
-      </div>
-      <nav class="toc" aria-label="栏目">
-        <a href="#transport">交通</a>
-        <a href="#itinerary">三天行程</a>
-        <a href="#stay">住宿和吃</a>
-        <a href="#budget">预算</a>
-        <a href="#notes">重要提醒</a>
-      </nav>
-    </header>
-
-    <h2 id="transport">交通</h2>
-    <section class="card" aria-labelledby="transport">
-      <div class="metrics">
-        <div class="metric">
-          <strong>约 11 班</strong>
-          <span>每天直达高铁</span>
-        </div>
-        <div class="metric">
-          <strong>4 小时 27 分</strong>
-          <span>最快；多数约 5 小时</span>
-        </div>
-        <div class="metric">
-          <strong>约 485 元</strong>
-          <span>二等座</span>
-        </div>
-      </div>
-      <div class="train" aria-label="示例车次">
-        <div>
-          <div class="from">7:35</div>
-          <div style="font-size:.78rem;color:#d8c7ae;margin-top:.1rem;">常州北出发</div>
-        </div>
-        <div class="mid">
-          <b>示例车次</b>
-          这一班很顺
-        </div>
-        <div style="text-align:right;">
-          <div class="to">12:20</div>
-          <div style="font-size:.78rem;color:#d8c7ae;margin-top:.1rem;">到洛阳龙门站</div>
-        </div>
-      </div>
-      <p class="lead">洛阳龙门站离石窟只有约 4 公里，打车 10 分钟。</p>
-      <p class="note">票价为时刻表网站估算，以 12306 为准，提前 15 天放票。</p>
-    </section>
-
-    <h2 id="itinerary">三天行程</h2>
-    <div class="timeline">
-      <article class="day">
-        <div class="day-head">
-          <span class="num" aria-hidden="true">1</span>
-          <h3>第一天</h3>
-        </div>
-        <ul class="slots">
-          <li>
-            <span class="when">上午</span>
-            <div class="what">高铁到洛阳</div>
-          </li>
-          <li>
-            <span class="when">中午</span>
-            <div class="what">入住</div>
-          </li>
-          <li>
-            <span class="when">下午</span>
-            <div class="what">
-              隋唐大运河文化博物馆
-              <div class="tags">
-                <span class="tag">免费</span>
-                <span class="tag">需预约</span>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="when">傍晚</span>
-            <div class="what">
-              应天门、明堂天堂看夜景。明堂天堂在外面拍照就够了。
-              <div class="tags">
-                <span class="tag">明堂天堂 90 元</span>
-                <span class="tag">应天门 60 元</span>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="when">晚上</span>
-            <div class="what">逛丽景门、西大街、十字街吃小吃</div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="day">
-        <div class="day-head">
-          <span class="num" aria-hidden="true">2</span>
-          <h3>第二天</h3>
-        </div>
-        <ul class="slots">
-          <li>
-            <span class="when">上午</span>
-            <div class="what">
-              龙门石窟放整整一个上午。8 点开门就进，从西北服务区入园。全程 3–4 小时，穿舒服的鞋。
-              <div class="tags">
-                <span class="tag">90 元</span>
-                <span class="tag">3–4 小时</span>
-              </div>
-              <p class="route-line">西山石窟（宾阳三洞、万佛洞、奉先寺卢舍那大佛）→ 漫水桥 → 东山礼佛台看全景 → 香山寺 → 白园</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">下午</span>
-            <div class="what">回市区休息或去关林庙</div>
-          </li>
-          <li>
-            <span class="when">晚上</span>
-            <div class="what">西工小街吃小街锅贴、丹珍汤圆</div>
-          </li>
-        </ul>
-      </article>
-
-      <article class="day">
-        <div class="day-head">
-          <span class="num" aria-hidden="true">3</span>
-          <h3>第三天</h3>
-        </div>
-        <ul class="slots">
-          <li>
-            <span class="when">上午</span>
-            <div class="what">
-              白马寺（中国第一古刹）。里面还有印度、泰国、缅甸风格佛殿。
-              <div class="tags">
-                <span class="tag">35 元</span>
-                <span class="tag">冬天 8:00–17:30</span>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="when">中午</span>
-            <div class="what">吃碗牛肉汤</div>
-          </li>
-          <li>
-            <span class="when">下午</span>
-            <div class="what">高铁回常州，晚上到家</div>
-          </li>
-        </ul>
-      </article>
+    <div class="eyebrow">旅游攻略</div>
+    <h1>洛阳三日游</h1>
+    <p class="route">常州北 → 洛阳龙门</p>
+    <div class="chips">
+      <span class="chip">日期 <b>待定</b></span>
+      <span class="chip">约 <b>2,000–2,400 元</b> / 人</span>
+      <span class="chip">高铁直达</span>
     </div>
-
-    <h2 id="stay">住宿和吃</h2>
-    <div class="stay-grid">
-      <section class="stay">
-        <h3>住</h3>
-        <p>住西工区或老城区，地铁 1、2 号线能到丽景门、应天门一带，去哪都方便。</p>
-        <p>别住洛龙区，离老城景点远。</p>
-      </section>
-      <section class="stay">
-        <h3>吃</h3>
-        <p>早餐认准牛肉汤或胡辣汤，正餐可以试一次洛阳水席。</p>
-        <p>小吃去西工小街和西大街的老店。十字街逛逛感受气氛就行，第一排摊位偏游客价。</p>
-      </section>
-    </div>
-
-    <h2 id="budget">预算（每人估算）</h2>
-    <div class="budget">
-      <table>
-        <thead>
-          <tr><th>项目</th><th>费用</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>高铁往返</td><td>约 970 元</td></tr>
-          <tr><td>住宿两晚</td><td>400–700 元</td></tr>
-          <tr><td>门票（龙门 90 + 白马寺 35 + 应天门 60）</td><td>约 185 元</td></tr>
-          <tr><td>吃喝</td><td>约 300–450 元</td></tr>
-          <tr><td>市内交通</td><td>约 150 元</td></tr>
-          <tr class="total"><td>合计</td><td>约 2,000–2,400 元</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="notes">重要提醒</h2>
-    <ul class="warns">
-      <li>龙门石窟门票 90 元，只能在官方微信公众号「龙门石窟官微」实名预约，提前 7 天、每天 00:10 放票，现场基本买不到。</li>
-      <li>冬天去：11 月到次年 2 月售票到 16:30、17:00 停止入园。夜游已经暂停，明年才恢复。</li>
-      <li>洛阳博物馆从今年 10 月 19 日起闭馆改造约一年，别按老攻略往那儿跑。这份行程用隋唐大运河文化博物馆替代。</li>
-    </ul>
-
-    <footer>
-      <a href="/">匡子闲的空间</a>
-    </footer>
   </div>
+</header>
+
+<nav class="top" aria-label="栏目"><div class="wrap">
+  <a class="w" href="#notes">重要提醒</a><a href="#transport">交通</a><a href="#itinerary">三天行程</a><a href="#food">洛阳必吃</a><a href="#stay">住宿和吃</a><a href="#budget">预算</a>
+</div></nav>
+
+<main>
+
+<section id="notes">
+<div class="wrap">
+  <div class="sec-h"><h2>重要提醒</h2><small>先看这三条</small></div>
+  <div class="alerts">
+    <article class="alert">
+      <div class="n">1</div>
+      <h3>龙门石窟要提前预约</h3>
+      <p>门票 90 元，只能在官方微信公众号「龙门石窟官微」<mark>实名预约</mark>：提前 7 天、每天 <mark>00:10</mark> 放票，现场基本买不到。</p>
+    </article>
+    <article class="alert">
+      <div class="n">2</div>
+      <h3>冬天去，时间更短</h3>
+      <p>11 月到次年 2 月，售票到 16:30、17:00 停止入园。夜游已经暂停，明年才恢复。</p>
+    </article>
+    <article class="alert">
+      <div class="n">3</div>
+      <h3>洛阳博物馆正在闭馆</h3>
+      <p>从今年 10 月 19 日起闭馆改造约一年，别按老攻略往那儿跑。行程里用隋唐大运河文化博物馆替代。</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="transport">
+<div class="wrap">
+  <div class="sec-h"><h2>交通</h2><small>TRANSPORT</small></div>
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="lbl">直达高铁 · 示例车次</div>
+      <div class="leg">
+        <div><div class="t">7:35</div><div class="s">常州北</div></div>
+        <div class="mid"><i></i>直达</div>
+        <div class="r"><div class="t">12:20</div><div class="s">洛阳龙门</div></div>
+      </div>
+    </div>
+    <div class="ticket-cut"></div>
+    <div class="stats">
+      <div><strong>约 11 班</strong><span>每天</span></div>
+      <div><strong>4 小时 27 分</strong><span>最快</span></div>
+      <div><strong>约 485 元</strong><span>二等座</span></div>
+    </div>
+    <p>多数车次在 5 小时上下，早上 7:35 出发、12:20 到洛阳龙门站那班就很顺。</p>
+    <p>洛阳龙门站离石窟只有约 4 公里，打车 10 分钟。</p>
+    <p class="small">票价是时刻表网站估算，以 12306 为准，提前 15 天放票。</p>
+  </div>
+</div>
+</section>
+
+<section id="itinerary">
+<div class="wrap">
+  <div class="sec-h"><h2>三天行程</h2><small>ITINERARY</small></div>
+
+  <article class="day">
+    <div class="day-h"><div class="d"><small>DAY</small>1</div><div><h3>第一天</h3><p>抵达 · 大运河 · 夜景</p></div></div>
+    <div class="day-body"><ol class="tl">
+      <li><div class="when">上午</div><div class="what">高铁到洛阳</div></li>
+      <li><div class="when">中午</div><div class="what">入住</div></li>
+      <li><div class="when">下午</div><div class="what">隋唐大运河文化博物馆</div>
+        <div class="tags"><span class="tag g">免费</span><span class="tag">需预约</span></div>
+        <figure><img src="img/canal.webp" width="1200" height="800" loading="lazy" decoding="async" alt="隋唐大运河博物馆入口"><figcaption>隋唐大运河博物馆</figcaption></figure></li>
+      <li><div class="when">傍晚</div><div class="what">应天门、明堂天堂看夜景</div>
+        <p>明堂天堂在外面拍照就够了。</p>
+        <div class="tags"><span class="tag">应天门 60 元</span><span class="tag">明堂天堂 90 元</span></div>
+        <figure><img src="img/yingtian.webp" width="1200" height="800" loading="lazy" decoding="async" alt="夜晚的应天门"><figcaption>应天门 · 夜景</figcaption></figure>
+        <figure><img src="img/mingtang.webp" width="1200" height="800" loading="lazy" decoding="async" alt="明堂和天堂"><figcaption>明堂 · 天堂</figcaption></figure></li>
+      <li><div class="when">晚上</div><div class="what">逛丽景门、西大街、十字街吃小吃</div>
+        <figure><img src="img/lijing.webp" width="1200" height="900" loading="lazy" decoding="async" alt="洛阳丽景门"><figcaption>丽景门</figcaption></figure>
+        <p><a href="#food">小吃吃什么 →</a></p></li>
+    </ol></div>
+  </article>
+
+  <article class="day">
+    <div class="day-h"><div class="d"><small>DAY</small>2</div><div><h3>第二天</h3><p>龙门石窟整个上午</p></div></div>
+    <div class="day-body"><ol class="tl">
+      <li><div class="when">上午</div><div class="what">龙门石窟</div>
+        <p>8 点开门就进，从西北服务区入园。全程 3–4 小时，穿舒服的鞋。</p>
+        <div class="tags"><span class="tag">门票 90 元</span><span class="tag g">8 点开门</span><span class="tag g">3–4 小时</span></div>
+        <figure><img src="img/longmen.webp" width="1200" height="800" loading="lazy" decoding="async" alt="龙门石窟奉先寺的卢舍那大佛"><figcaption>卢舍那大佛</figcaption></figure>
+        <div class="route-line"><em>路线</em> 西山石窟 <small>宾阳三洞、万佛洞、奉先寺卢舍那大佛</small>→ 漫水桥 → 东山礼佛台看全景 → 香山寺 → 白园</div>
+        <div class="pair">
+          <figure><img src="img/xiangshan.webp" width="1200" height="764" loading="lazy" decoding="async" alt="山坡上的香山寺"><figcaption>香山寺</figcaption></figure>
+          <figure><img src="img/baiyuan.webp" width="1000" height="750" loading="lazy" decoding="async" alt="白园里的亭子"><figcaption>白园</figcaption></figure>
+        </div></li>
+      <li><div class="when">下午</div><div class="what">回市区休息，或去关林庙</div>
+        <figure><img src="img/guanlin.webp" width="1000" height="750" loading="lazy" decoding="async" alt="关林庙"><figcaption>关林庙</figcaption></figure></li>
+      <li><div class="when">晚上</div><div class="what">西工小街：小街锅贴、丹珍汤圆</div>
+        <p><a href="#food">去哪家吃 →</a></p></li>
+    </ol></div>
+  </article>
+
+  <article class="day">
+    <div class="day-h"><div class="d"><small>DAY</small>3</div><div><h3>第三天</h3><p>白马寺 · 返程</p></div></div>
+    <div class="day-body"><ol class="tl">
+      <li><div class="when">上午</div><div class="what">白马寺</div>
+        <p>中国第一古刹，里面还有印度、泰国、缅甸风格佛殿。</p>
+        <div class="tags"><span class="tag">门票 35 元</span><span class="tag g">冬天 8:00–17:30</span></div>
+        <figure><img src="img/baima.webp" width="1200" height="800" loading="lazy" decoding="async" alt="白马寺殿宇"><figcaption>白马寺</figcaption></figure></li>
+      <li><div class="when">中午</div><div class="what">吃碗牛肉汤</div></li>
+      <li><div class="when">下午</div><div class="what">高铁回常州</div><p>晚上到家。</p></li>
+    </ol></div>
+  </article>
+</div>
+</section>
+
+<section id="food">
+<div class="wrap">
+  <div class="sec-h"><h2>洛阳必吃</h2><small>FOOD</small></div>
+  <p class="lead">洛阳老城有「八汤」：牛肉汤、羊肉汤、驴肉汤、杂肝汤，加豆腐汤、丸子汤、不翻汤、粉汤。早餐喝汤，正餐试一次水席。<sup>1</sup></p>
+
+  <div class="dishes">
+    <article class="dish wide">
+      <div class="ph"><img src="img/yancai.webp" width="800" height="1067" loading="lazy" decoding="async" alt="牡丹燕菜"><span class="badge">实拍</span></div>
+      <h3>洛阳水席 · 牡丹燕菜</h3>
+      <p>全席 24 道、热菜道道带汤，吃完一道上一道，像流水。头一道就是牡丹燕菜。两三个人点燕菜、连汤肉片、焦炸丸就够。<sup>1,5</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/ill-beefsoup.webp" width="800" height="600" loading="lazy" decoding="async" alt="牛肉汤示意图"><span class="badge ill">示意图</span></div>
+      <h3>牛肉汤 / 羊肉汤</h3>
+      <p>配饼丝、烧饼或油旋泡着吃；头锅汤最鲜，汤偏淡，桌上有盐自己调。<sup>2</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/ill-bufan.webp" width="800" height="600" loading="lazy" decoding="async" alt="不翻汤示意图"><span class="badge ill">示意图</span></div>
+      <h3>不翻汤</h3>
+      <p>绿豆面糊在铁锅里不用翻面就熟，料多、酸口开胃。本地人评价不一，想试就去老店。<sup>2,3</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/ill-jiangmian.webp" width="800" height="600" loading="lazy" decoding="async" alt="浆面条示意图"><span class="badge ill">示意图</span></div>
+      <h3>浆面条</h3>
+      <p>酸浆煮的面，浇黄豆、花生和芹菜，加一勺韭花酱、配炸馍片。<sup>2</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/hulatang.webp" width="1200" height="800" loading="lazy" decoding="async" alt="河南式胡辣汤"><span class="badge">实拍 · 河南式</span></div>
+      <h3>胡辣汤</h3>
+      <p>胡椒味足的早餐汤，小街锅贴店里也有卖。<sup>6</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/ill-guotie.webp" width="800" height="600" loading="lazy" decoding="async" alt="锅贴示意图"><span class="badge ill">示意图</span></div>
+      <h3>小街锅贴</h3>
+      <p>河南省非遗，底面焦黄酥脆。按斤点、分量大，可以混着点。<sup>6,7</sup></p>
+    </article>
+    <article class="dish">
+      <div class="ph"><img src="img/ill-tangyuan.webp" width="800" height="600" loading="lazy" decoding="async" alt="桂花汤圆示意图"><span class="badge ill">示意图</span></div>
+      <h3>丹珍汤圆</h3>
+      <p>招牌是桂花汤圆，软糯清甜，配锅贴正好解腻。<sup>4,7</sup></p>
+    </article>
+    <article class="dish row">
+      <div class="ph"><img src="img/ill-peonycake.webp" width="800" height="600" loading="lazy" decoding="async" alt="牡丹饼示意图"><span class="badge ill">示意图</span></div>
+      <div class="tx"><h3>牡丹饼</h3>
+      <p>洛阳牡丹做的点心，十字街夜市和丽景门老街都能买到。<sup>1,3</sup></p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">去哪儿吃</h3>
+  <p class="lead" style="margin:0">只列公开攻略里都提到的老店，按区域标注。</p>
+  <div class="places">
+    <div class="place"><div class="nm"><b>真不同饭店</b><span class="area">老城区</span></div>
+      <p class="ad">中州中路 369 号 · 中华老字号，1895 年创办</p>
+      <p class="eat"><span>点：</span>牡丹燕菜、连汤肉片、焦炸丸<sup>1,5</sup></p></div>
+    <div class="place"><div class="nm"><b>管记水席</b><span class="area">老城区</span></div>
+      <p class="ad">仙果市街 12 号</p>
+      <p class="eat"><span>点：</span>牡丹燕菜、连汤肉片、焦炸丸<sup>1,5</sup></p></div>
+    <div class="place"><div class="nm"><b>杏花村水席楼</b><span class="area">老城区 · 丽景门</span></div>
+      <p class="ad">丽景门仿古一条街中段</p>
+      <p class="eat"><span>点：</span>连汤肉片、蜜汁红薯、八宝饭<sup>1</sup></p></div>
+    <div class="place"><div class="nm"><b>南关小碗牛肉汤</b><span class="area">老城区 · 凤化街</span></div>
+      <p class="ad">凤化街一带，是老城汤馆聚集地</p>
+      <p class="eat"><span>点：</span>牛肉汤，配饼丝<sup>2,8</sup></p></div>
+    <div class="place"><div class="nm"><b>凤化街羊肉汤、牛肉汤</b><span class="area">老城区 · 凤化街</span></div>
+      <p class="ad">九都路与凤化街口东南角</p>
+      <p class="eat"><span>点：</span>羊肉汤、牛肉汤<sup>1</sup></p></div>
+    <div class="place"><div class="nm"><b>刘记不翻汤</b><span class="area">老城区</span></div>
+      <p class="ad">义勇东街与乡范街交叉口西 50 米</p>
+      <p class="eat"><span>点：</span>不翻汤<sup>1,2</sup></p></div>
+    <div class="place"><div class="nm"><b>刘记老街坊浆面条</b><span class="area">老城区 · 民主街</span></div>
+      <p class="ad">民主街 56 号</p>
+      <p class="eat"><span>点：</span>浆面条，加炸馍片、韭花酱<sup>1,2,9</sup></p></div>
+    <div class="place"><div class="nm"><b>小街锅贴</b><span class="area xg">西工区 · 西工小街</span></div>
+      <p class="ad">人民东路 3 号楼（风味楼小街锅贴飘香花城）</p>
+      <p class="eat"><span>点：</span>牛肉锅贴、桂花汤圆；按斤点，量大<sup>6,7</sup></p></div>
+    <div class="place"><div class="nm"><b>丹珍汤圆</b><span class="area xg">西工区 · 西工小街</span></div>
+      <p class="ad">西工小街，红光照相馆对面</p>
+      <p class="eat"><span>点：</span>桂花汤圆<sup>4,10</sup></p></div>
+    <div class="place"><div class="nm"><b>十字街夜市</b><span class="area">老城区 · 兴华街</span></div>
+      <p class="ad">西大街与东大街之间，小吃很多</p>
+      <p class="eat"><span>逛：</span>不翻汤、牡丹饼等小吃<sup>1</sup></p></div>
+  </div>
+  <p class="note"><b>避坑：</b>往丽景门去的路上不翻汤店很多，本地人说其中不少偏做游客生意，想喝就认老店。<sup>2,3</sup></p>
+</div>
+</section>
+
+<section id="stay">
+<div class="wrap">
+  <div class="sec-h"><h2>住宿和吃</h2><small>STAY &amp; EAT</small></div>
+  <div class="two">
+    <article class="card"><h3><span class="ic">住</span>住哪里</h3>
+      <p>住<strong>西工区或老城区</strong>，地铁 1、2 号线能到丽景门、应天门一带，去哪都方便。</p>
+      <p class="no">别住洛龙区，离老城景点远。</p></article>
+    <article class="card"><h3><span class="ic">吃</span>怎么吃</h3>
+      <p>早餐：牛肉汤或胡辣汤。正餐：可以试一次洛阳水席。</p>
+      <p>小吃去西工小街和西大街的老店；十字街逛逛感受气氛就行，第一排摊位偏游客价。</p></article>
+  </div>
+</div>
+</section>
+
+<section id="budget">
+<div class="wrap">
+  <div class="sec-h"><h2>预算</h2><small>BUDGET · 每人估算</small></div>
+  <div class="total">
+    <div class="l">合计</div>
+    <div class="v">约 2,000–2,400 元<small>/ 人</small></div>
+    <div class="bar" role="img" aria-label="预算构成：高铁约一半，住宿其次，再是吃喝、门票、市内交通">
+      <i style="width:48.4%;background:#ecd9ae"></i><i style="width:19.9%;background:#c9a15b"></i><i style="width:14.9%;background:#f08a7e"></i><i style="width:9.2%;background:#fff"></i><i style="width:7.5%;background:#8d3b3f"></i>
+    </div>
+  </div>
+  <ul class="bud">
+    <li><span class="dot" style="background:#ecd9ae;border:1px solid #c9a15b"></span><div class="nm">高铁往返</div><div class="am">约 970 元</div></li>
+    <li><span class="dot" style="background:#c9a15b"></span><div class="nm">住宿两晚</div><div class="am">400–700 元</div></li>
+    <li><span class="dot" style="background:#f08a7e"></span><div class="nm">吃喝</div><div class="am">约 300–450 元</div></li>
+    <li><span class="dot" style="background:#fff;border:1px solid #c9a15b"></span><div class="nm">门票<small>龙门 90 + 白马寺 35 + 应天门 60</small></div><div class="am">约 185 元</div></li>
+    <li><span class="dot" style="background:#8d3b3f"></span><div class="nm">市内交通</div><div class="am">约 150 元</div></li>
+  </ul>
+  <p class="foot-note">色条按各项下限估算比例。</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+  <h4>图片来源</h4>
+  <p>照片均取自 Wikimedia Commons，已缩放并压缩；标「示意图」的菜品插画由 AI 生成，仅作示意，不是实物照片。</p>
+  <ul>
+    <li>封面 · 应天门夜景：Windmemories，<a href="https://commons.wikimedia.org/wiki/File:20230124_Yingtian_Gate_at_Night_02.jpg">CC BY-SA 4.0</a></li>
+    <li>应天门：Windmemories，<a href="https://commons.wikimedia.org/wiki/File:20230124_Yingtian_Gate_at_Night_07.jpg">CC BY-SA 4.0</a></li>
+    <li>明堂天堂：Windmemories，<a href="https://commons.wikimedia.org/wiki/File:20230124_Tiantang_and_Mingtang.jpg">CC BY-SA 4.0</a></li>
+    <li>胡辣汤（河南式）：Windmemories，<a href="https://commons.wikimedia.org/wiki/File:20210708_Henan-style_Hulatang.jpg">CC BY-SA 4.0</a></li>
+    <li>丽景门：Rongcan Lu，<a href="https://commons.wikimedia.org/wiki/File:Lijing_Gate,Luoyang_in_2025.jpg">CC0</a></li>
+    <li>卢舍那大佛：Gisling，<a href="https://commons.wikimedia.org/wiki/File:Lushena_Buddha_at_Longmen_Grottos_in_Luoyang.JPG">CC BY-SA 3.0</a></li>
+    <li>香山寺：Gerd Eichmann，<a href="https://commons.wikimedia.org/wiki/File:Longmen-Grotten-Xiangshan-Tempel-26-2012-gje.jpg">CC BY-SA 4.0</a></li>
+    <li>白园：江上清风1961，<a href="https://commons.wikimedia.org/wiki/File:%E7%99%BD%E5%9B%AD%E5%90%AC%E4%BC%8A%E4%BA%AD_-_panoramio.jpg">CC BY 3.0</a></li>
+    <li>隋唐大运河博物馆：Baomi，<a href="https://commons.wikimedia.org/wiki/File:Entrance_to_the_Sui_and_Tang_Grand_Canal_Museum.jpg">CC BY-SA 4.0</a></li>
+    <li>关林庙：Kevin Poh，<a href="https://commons.wikimedia.org/wiki/File:Guanlin_Temple.jpg">CC BY 2.0</a></li>
+    <li>白马寺：Gary Todd，<a href="https://commons.wikimedia.org/wiki/File:2011-06_White_Horse_Temple_02.jpg">CC0</a></li>
+    <li>牡丹燕菜：Roci xu，<a href="https://commons.wikimedia.org/wiki/File:Mu_dan_yan_cai(%E7%89%A1%E4%B8%B9%E7%87%95%E8%8F%9C).jpg">CC BY-SA 4.0</a></li>
+  </ul>
+  <h4>美食信息来源</h4>
+  <p>老店名称与区域取自下列公开攻略，营业情况以地图、点评为准。</p>
+  <ul>
+    <li>1 · <a href="https://www.thepaper.cn/newsDetail_forward_12529773">澎湃新闻《老城记忆》老城味道指南（2021）</a></li>
+    <li>2 · <a href="https://feng.ifeng.com/c/7qlY133PsOO">凤凰网大风号《洛阳：满城老店》（2019）</a></li>
+    <li>3 · <a href="https://news.qq.com/rain/a/20210118A03D7400">腾讯新闻《洛阳两日游》（2021）</a></li>
+    <li>4 · <a href="https://www.thepaper.cn/newsDetail_forward_30763293">澎湃新闻《西工小街打卡》（2025）</a></li>
+    <li>5 · <a href="https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/5ba518fc4ff544cd8467922c9e25ea96">商务部中华老字号数字博物馆：真不同</a>；<a href="https://you.ctrip.com/food/198/106822.html">携程：管记水席</a></li>
+    <li>6 · <a href="https://baike.baidu.com/item/%E9%A3%8E%E5%91%B3%E6%A5%BC%E5%B0%8F%E8%A1%97%E9%94%85%E8%B4%B4%E9%A3%98%E9%A6%99%E8%8A%B1%E5%9F%8E/14195743">百度百科：风味楼小街锅贴飘香花城</a></li>
+    <li>7 · <a href="https://you.ctrip.com/food/luoyang198/4926402.html">携程：小街锅贴</a></li>
+    <li>8 · <a href="http://live.16fan.com/info/185915.html">十六番：洛阳美食攻略（2021）</a></li>
+    <li>9 · <a href="https://www.sohu.com/a/300690434_440656">搜狐《洛阳早知道》（2019）</a></li>
+    <li>10 · <a href="https://www.zaoseo.com/place/1137340">找查网：丹珍汤圆（西工小街店）</a></li>
+  </ul>
+  <p class="back"><a href="/">← 匡子闲的空间</a></p>
+</div>
+</footer>
 </body>
 </html>
