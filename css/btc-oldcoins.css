@@ -1,0 +1,75 @@
+/* BTC 老钱包 dashboard */
+html[data-tab="btc-oldcoins"] #btc-oldcoins { display: block !important; }
+.boc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 4px; }
+.boc > *, .boc-row > * { min-width: 0; }
+.boc-lede { margin-bottom: 12px; }
+.boc-loading { color: var(--muted); padding: 28px 0; text-align: center; }
+.boc-alert { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-left: 4px solid #e0a800;
+  background: linear-gradient(90deg, #fff4cf, var(--qz-panel, #fffdf7) 70%); }
+.boc-alert-tag { flex: none; font-size: 12px; font-weight: 800; color: #fff; background: #d4382c; border-radius: 999px; padding: 3px 10px; letter-spacing: 0.02em; }
+.boc-alert-tag::before { content: "⛏ "; }
+.boc-alert-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 13px; }
+.boc-alert-body strong { font-size: 14px; }
+.boc-alert-body span { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.boc-alert-sum { color: #a33a1c; font-weight: 700; }
+.boc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.boc-kpi { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  background: linear-gradient(180deg, #fff7ef, var(--qz-panel, #fffdf7)); border-top: 3px solid #f08a3c; }
+.boc-kpi-price { border-top-color: #2c3e50; background: linear-gradient(180deg, #f3f6fa, var(--qz-panel, #fffdf7)); }
+.boc-kpi-label { font-size: 12px; color: var(--muted); }
+.boc-kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--ink); }
+.boc-kpi-sub { font-size: 11px; color: var(--muted); }
+.boc-card { padding: 10px 12px 12px; min-width: 0; }
+.boc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.boc-h3 { margin: 0; font-size: 0.98rem; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--qz-tab-on-ink, var(--ink)); }
+.boc-h3::before { content: "◆ "; color: #f08a3c; font-size: 0.8em; }
+.boc-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.boc-chart { width: 100%; height: 260px; }
+.boc-chart-lg { height: 330px; }
+.boc-chart-md { height: 320px; }
+.boc-chart-sm { height: 220px; }
+.boc-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; }
+.boc-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.boc-seg { display: inline-flex; border: 1px solid #e3a46a; border-radius: 4px; overflow: hidden; }
+.boc-seg-btn { appearance: none; border: 0; background: #fff6ee; color: #8a4a12; font: inherit; font-size: 12px; padding: 3px 10px; cursor: pointer; }
+.boc-seg-btn + .boc-seg-btn { border-left: 1px solid #efc29a; }
+.boc-seg-btn.is-on { background: linear-gradient(180deg, #ffd9b5, #f5a25c); font-weight: 700; color: #4d2600; }
+.boc-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.boc-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.boc-table th, .boc-table td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--qz-line) 45%, transparent); text-align: left; white-space: nowrap; }
+.boc-table th { font-size: 12px; color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--qz-line) 18%, transparent); }
+.boc-table .num { text-align: right; }
+.boc-table tr.is-early td { background: color-mix(in srgb, #ffe08a 22%, transparent); }
+.boc-amt { position: relative; min-width: 90px; }
+.boc-bar { position: absolute; right: 8px; top: 50%; height: 62%; transform: translateY(-50%); border-radius: 2px; background: #f08a3c; opacity: 0.2; max-width: calc(100% - 16px); }
+.boc-amt-t { position: relative; font-weight: 800; }
+.boc-tx { color: var(--link, #2a6db0); text-decoration: none; border-bottom: 1px dotted currentColor; }
+.boc-early { font-size: 12px; }
+.boc-kind { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; color: #fff; background: var(--k, #888); font-weight: 700; }
+.boc-lab { font-size: 11px; color: var(--muted); }
+.boc-hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.boc-hist li { padding: 8px 10px; border-radius: 6px; background: color-mix(in srgb, var(--qz-line) 12%, transparent); font-size: 13px; }
+.boc-hist p { margin: 4px 0 0; line-height: 1.55; }
+.boc-hist-d { font-weight: 700; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.boc-hist-b { font-weight: 800; color: #d4382c; }
+.boc-hist-s { font-size: 12px; color: var(--muted); }
+.boc-hist-s a { color: var(--link, #2a6db0); }
+.boc-method { padding: 8px 12px; font-size: 13px; }
+.boc-method summary { cursor: pointer; font-weight: 700; }
+.boc-method ul { margin: 8px 0 2px; padding-left: 1.2em; }
+.boc-method li { margin: 4px 0; line-height: 1.55; }
+.boc-foot { font-size: 12px; color: var(--muted); margin: 0; }
+html[data-skin="night"] .boc-kpi, html[data-skin="night"] .boc-alert { background: var(--paper); }
+html[data-skin="night"] .boc-seg-btn { background: transparent; color: var(--ink); }
+html[data-skin="night"] .boc-seg-btn.is-on { color: #4d2600; }
+@media (max-width: 760px) {
+  .boc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .boc-kpi-val { font-size: 1.15rem; }
+  .boc-row { grid-template-columns: minmax(0, 1fr); }
+  .boc-chart-lg { height: 280px; }
+  .boc-chart-md { height: 290px; }
+  .boc-alert { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .boc-table { font-size: 12px; }
+  .boc-table th, .boc-table td { padding: 5px 6px; }
+  .boc-table .col-f, .boc-table .col-u { display: none; }
+}

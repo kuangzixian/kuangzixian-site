@@ -435,6 +435,7 @@ def tabs_html(current: str) -> str:
         ("boardgames", "/#boardgames", "桌游", "Games"),
         ("sites", "/#sites", "推荐网站", "Sites"),
         ("guojiadui", "/#guojiadui", "国家队", "State funds"),
+        ("btc-oldcoins", "/#btc-oldcoins", "BTC 老钱包", "Old BTC"),
         ("guestbook", "/#guestbook", "留言板", "Guestbook"),
         ("profile", "/#profile", "个人档", "Profile"),
     ]

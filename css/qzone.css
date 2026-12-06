@@ -369,7 +369,7 @@ html[data-skin="night"] .qz-counter { background: linear-gradient(180deg, #0a081
   border: 1px solid transparent;
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
-  padding: 8px 16px 9px;
+  padding: 8px 12px 9px;
   font: 700 14px/1 Tahoma, "Microsoft YaHei", "PingFang SC", sans-serif;
   text-decoration: none;
   cursor: pointer;

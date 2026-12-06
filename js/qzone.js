@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var TAB_IDS = ["home", "writing", "reading", "music", "boardgames", "sites", "guojiadui", "guestbook", "profile"];
+  var TAB_IDS = ["home", "writing", "reading", "music", "boardgames", "sites", "guojiadui", "btc-oldcoins", "guestbook", "profile"];
   var HASH_MAP = {
     "": "home",
     top: "home",
@@ -17,6 +17,9 @@
     friends: "sites",
     guojiadui: "guojiadui",
     gjd: "guojiadui",
+    "btc-oldcoins": "btc-oldcoins",
+    btc: "btc-oldcoins",
+    oldcoins: "btc-oldcoins",
     guestbook: "guestbook",
     profile: "profile",
     projects: "profile",

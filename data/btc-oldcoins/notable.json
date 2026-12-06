@@ -1,0 +1,198 @@
+{
+  "note": "Hand-maintained. Notable dormant-coin wakeups reported by news outlets, with source links. Amounts and dates as reported.",
+  "events": [
+    {
+      "date": "2026-12-03",
+      "end": "2026-12-06",
+      "btc": 9450,
+      "funded": "2009–2010",
+      "years": 16.9,
+      "kind": "new",
+      "early": true,
+      "t": {
+        "zh": "一位早期矿工把 189 笔 2009–2010 年挖出的 50 BTC 区块奖励（P2PK）陆续转到新的多签地址，史上休眠最久的币；未见转入交易所。",
+        "en": "An early miner began moving 189 untouched 50 BTC block rewards from 2009–2010 (P2PK) to new multisig-style addresses, the longest-dormant coins ever to move. No exchange deposits seen.",
+        "es": "Un minero temprano empezó a mover 189 recompensas de bloque de 50 BTC de 2009–2010 (P2PK) a nuevas direcciones tipo multifirma: las monedas más tiempo inactivas que se han movido. Sin depósitos en exchanges.",
+        "ko": "초기 채굴자가 2009–2010년에 채굴된 50 BTC 블록 보상 189건(P2PK)을 새 멀티시그형 주소로 옮기기 시작했습니다. 역대 가장 오래 잠든 코인이며 거래소 입금은 보이지 않습니다.",
+        "ja": "初期のマイナーが 2009–2010 年に採掘した 50 BTC のブロック報酬 189 件（P2PK）を新しいマルチシグ型アドレスへ移し始めました。史上最も長く眠っていたコインで、取引所への入金は見られません。"
+      },
+      "sources": [
+        {
+          "name": "The Block",
+          "url": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781"
+        },
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/04/early-bitcoin-miners-move-usd183-million-in-btc-to-secure-addresses-in-apparent-defensive-shift"
+        },
+        {
+          "name": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-10",
+      "btc": 500,
+      "funded": "2013",
+      "years": 12.5,
+      "kind": "new",
+      "early": false,
+      "t": {
+        "zh": "2013 年 11 月起没动过的地址 1KAA8G… 把 500 BTC 全部转到一个新地址，未进交易所。",
+        "en": "Address 1KAA8G…, untouched since Nov 2013, moved all 500 BTC to a new address. Not an exchange.",
+        "es": "La dirección 1KAA8G…, intacta desde nov. de 2013, movió sus 500 BTC a una dirección nueva. No es un exchange.",
+        "ko": "2013년 11월 이후 움직임이 없던 1KAA8G… 주소가 500 BTC 전부를 새 주소로 옮겼습니다. 거래소는 아닙니다.",
+        "ja": "2013 年 11 月から動きのなかった 1KAA8G… が 500 BTC 全額を新しいアドレスへ移しました。取引所ではありません。"
+      },
+      "sources": [
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/05/11/a-bitcoin-whale-that-went-silent-in-2013-moves-usd40-million-in-btc"
+        },
+        {
+          "name": "The Block",
+          "url": "https://www.theblock.co/news/markets/2026-05-10-bitcoin-whale-moves-41-million-400659"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-23",
+      "btc": 150,
+      "funded": "2009 (2011 consolidated)",
+      "years": 14.3,
+      "kind": "new",
+      "early": true,
+      "t": {
+        "zh": "持有 4,000 BTC 的矿工钱包 18eY9o… 14 年来首次动用，先转出 150 BTC 到新地址，其余找零回旧式地址。币最早挖于 2009 年。",
+        "en": "Miner wallet 18eY9o… holding 4,000 BTC moved for the first time in 14 years: 150 BTC to a new address, the rest as change. Coins mined as early as 2009.",
+        "es": "La cartera minera 18eY9o…, con 4.000 BTC, se movió por primera vez en 14 años: 150 BTC a una dirección nueva y el resto como cambio. Monedas minadas desde 2009.",
+        "ko": "4,000 BTC를 보유한 채굴자 지갑 18eY9o…가 14년 만에 처음 움직여 150 BTC를 새 주소로 보내고 나머지는 잔돈으로 돌렸습니다. 2009년에 채굴된 코인입니다.",
+        "ja": "4,000 BTC を持つマイナーのウォレット 18eY9o… が 14 年ぶりに動き、150 BTC を新しいアドレスへ、残りはおつりとして戻しました。2009 年に採掘されたコインです。"
+      },
+      "sources": [
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2025/10/24/dormant-bitcoin-whale-with-usd442m-awakens-for-first-time-in-14-years-amid-quantum-fears"
+        },
+        {
+          "name": "Bitcoin.com News",
+          "url": "https://news.bitcoin.com/ancient-bitcoin-awakens-2011-wallet-shifts-4000-btc-after-14-years-of-silence/"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-11",
+      "btc": 137.03,
+      "funded": "2012",
+      "years": 12.8,
+      "kind": "exchange",
+      "early": false,
+      "t": {
+        "zh": "2012 年 11 月以来休眠的地址 1Q397… 转出 137 BTC：132 BTC 到新地址，5 BTC 存入 Kraken。",
+        "en": "Address 1Q397…, dormant since Nov 2012, sent 137 BTC: 132 BTC to a new address and 5 BTC to Kraken.",
+        "es": "La dirección 1Q397…, inactiva desde nov. de 2012, envió 137 BTC: 132 a una dirección nueva y 5 a Kraken.",
+        "ko": "2012년 11월부터 잠들어 있던 1Q397… 주소가 137 BTC를 보냈습니다. 132 BTC는 새 주소로, 5 BTC는 Kraken으로.",
+        "ja": "2012 年 11 月から休眠していた 1Q397… が 137 BTC を送金。132 BTC は新アドレスへ、5 BTC は Kraken へ。"
+      },
+      "sources": [
+        {
+          "name": "The Block",
+          "url": "https://www.theblock.co/news/markets/2025-09-11-dormant-bitcoin-whale-wakes-up-first-time-in-13-years-370322"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-15",
+      "btc": 40010,
+      "funded": "2011",
+      "years": 14.2,
+      "kind": "otc",
+      "early": false,
+      "t": {
+        "zh": "7 月 4 日苏醒的那位巨鲸把其中 40,010 BTC 转给 Galaxy Digital，被普遍认为是通过场外出售。",
+        "en": "The whale that woke up on 4 July sent 40,010 BTC to Galaxy Digital, widely read as an OTC sale.",
+        "es": "La ballena que despertó el 4 de julio envió 40.010 BTC a Galaxy Digital, interpretado como una venta OTC.",
+        "ko": "7월 4일 깨어난 고래가 그중 40,010 BTC를 Galaxy Digital로 보냈고, 장외 매도로 해석됐습니다.",
+        "ja": "7 月 4 日に目覚めたクジラが 40,010 BTC を Galaxy Digital へ送り、OTC 売却とみられました。"
+      },
+      "sources": [
+        {
+          "name": "The Block",
+          "url": "https://www.theblock.co/news/markets/2025-07-15-bitcoin-og-whale-galaxy-digital-362591"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-04",
+      "btc": 80000,
+      "funded": "2011",
+      "years": 14.2,
+      "kind": "new",
+      "early": false,
+      "t": {
+        "zh": "8 个 2011 年起没动过的地址（各 1 万 BTC）一天内转到新地址，史上单日最大的 10 年以上老币转移。",
+        "en": "Eight addresses untouched since 2011 (10,000 BTC each) moved to new addresses in one day, the largest daily move of 10y+ coins on record.",
+        "es": "Ocho direcciones intactas desde 2011 (10.000 BTC cada una) se movieron a direcciones nuevas en un día: el mayor movimiento diario de monedas de más de 10 años.",
+        "ko": "2011년 이후 움직이지 않던 주소 8개(각 1만 BTC)가 하루 만에 새 주소로 옮겨졌습니다. 10년 이상 된 코인의 역대 최대 일일 이동입니다.",
+        "ja": "2011 年から動きのなかった 8 アドレス（各 1 万 BTC）が 1 日で新アドレスへ移動。10 年超のコインとして過去最大の 1 日の移動です。"
+      },
+      "sources": [
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2025/07/05/eight-bitcoin-wallets-move-80000-btc-in-largest-ever-satoshi-era-transfers"
+        },
+        {
+          "name": "Decrypt",
+          "url": "https://decrypt.co/328678/mysterious-bitcoin-whale-8-billion-largest-daily-move-btc-history"
+        }
+      ]
+    },
+    {
+      "date": "2024-06-27",
+      "btc": 50,
+      "funded": "2010",
+      "years": 14.0,
+      "kind": "exchange",
+      "early": true,
+      "t": {
+        "zh": "2010 年 7 月挖出 50 BTC（区块 67,254）的矿工地址 1PDTDw… 休眠 14 年后整笔存入币安。",
+        "en": "Miner address 1PDTDw…, which mined 50 BTC in block 67,254 (July 2010), deposited it all to Binance after 14 years.",
+        "es": "La dirección minera 1PDTDw…, que minó 50 BTC en el bloque 67.254 (julio de 2010), los depositó en Binance tras 14 años.",
+        "ko": "2010년 7월 67,254번 블록에서 50 BTC를 채굴한 1PDTDw… 주소가 14년 만에 전액을 바이낸스에 입금했습니다.",
+        "ja": "2010 年 7 月にブロック 67,254 で 50 BTC を採掘した 1PDTDw… が、14 年後に全額を Binance へ入金しました。"
+      },
+      "sources": [
+        {
+          "name": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/satoshi-era-bitcoin-miner-sends-50-btc-binance"
+        },
+        {
+          "name": "crypto.news",
+          "url": "https://crypto.news/dormant-bitcoin-miner-sends-3m-to-binance-after-14-years-of-inactivity/"
+        }
+      ]
+    },
+    {
+      "date": "2024-04-15",
+      "btc": 50,
+      "funded": "2010",
+      "years": 14.0,
+      "kind": "exchange",
+      "early": true,
+      "t": {
+        "zh": "2010 年 4 月挖出的 50 BTC 休眠 14 年后转出，分到两个地址，其中一部分进了 Coinbase。",
+        "en": "50 BTC mined in April 2010 moved after 14 years, split across two addresses; part went to Coinbase.",
+        "es": "50 BTC minados en abril de 2010 se movieron tras 14 años, repartidos en dos direcciones; parte fue a Coinbase.",
+        "ko": "2010년 4월에 채굴된 50 BTC가 14년 만에 두 주소로 나뉘어 이동했고, 일부는 코인베이스로 갔습니다.",
+        "ja": "2010 年 4 月に採掘された 50 BTC が 14 年ぶりに 2 つのアドレスへ移動し、一部は Coinbase へ。"
+      },
+      "sources": [
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2024/04/15/bitcoin-from-rare-satoshi-era-miner-moves-after-14-years-of-dormancy"
+        }
+      ]
+    }
+  ]
+}

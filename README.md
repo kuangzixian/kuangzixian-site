@@ -2,7 +2,7 @@
 
 [匡子闲（kuangzixian）的个人主页](https://kuangzixian.pages.dev/)，也是一个 QQ 空间风格的小站。我是一名后端开发工程师，之前做了三年游戏，现在在即刻做后端开发。业余做了 [EasyOffer](https://github.com/kuangzixian/easy-offer) 和 [EasyLife](https://github.com/kuangzixian/easy-life)。
 
-静态 HTML / CSS / 原生 JavaScript，部署在 Cloudflare Pages。没有构建工具链，也不引用会被中国大陆拦截的外部字体或脚本 CDN。主页、日志、读书、音乐、桌游、推荐网站、国家队、留言板、个人档用选项卡切换。留言板和访问量由 Cloudflare Pages Functions + D1 提供；访问量每人每天最多计 1 次。 站点支持中文、英语、西班牙语、韩语和日语。中文在 `/`，其他语言分别在 `/en/`、`/es/`、`/ko/`、`/ja/`。界面文案会翻译，书名、歌名、对话正文和留言保持原文。语言选择会记在浏览器里，也可以用页面上的语言开关切换。
+静态 HTML / CSS / 原生 JavaScript，部署在 Cloudflare Pages。没有构建工具链，也不引用会被中国大陆拦截的外部字体或脚本 CDN。主页、日志、读书、音乐、桌游、推荐网站、国家队、BTC 老钱包、留言板、个人档用选项卡切换。留言板和访问量由 Cloudflare Pages Functions + D1 提供；访问量每人每天最多计 1 次。 站点支持中文、英语、西班牙语、韩语和日语。中文在 `/`，其他语言分别在 `/en/`、`/es/`、`/ko/`、`/ja/`。界面文案会翻译，书名、歌名、对话正文和留言保持原文。语言选择会记在浏览器里，也可以用页面上的语言开关切换。
 
 ## 本地预览
 
@@ -18,6 +18,7 @@
 - 桌游：`data/boardgames.json`
 - 推荐网站：`data/sites.json`
 - 国家队动向：`data/guojiadui/flows.json`（脚本生成）和 `data/guojiadui/holdings.json`（手工维护），说明见 `docs/guojiadui.md`
+- BTC 老钱包：`data/btc-oldcoins/oldcoins.json`（脚本生成）和 `data/btc-oldcoins/notable.json`（手工维护），说明见 `docs/btc-oldcoins.md`
 - 界面翻译：`data/i18n.json`
 
 页面上的互动（抽书、换一句、主题切换等）都是本地脚本，不依赖外部 CDN。
@@ -54,6 +55,16 @@ bash scripts/guojiadui/deploy.sh
 ```
 
 口径、数据源和注意事项见 `docs/guojiadui.md`。
+
+## BTC 老钱包
+
+扫描新区块、更新数据并部署（建议每 3 小时一次）：
+
+```bash
+bash scripts/btc-oldcoins/deploy.sh
+```
+
+口径、扫描方法和提醒阈值见 `docs/btc-oldcoins.md`。
 
 ## AI 友好页面
 

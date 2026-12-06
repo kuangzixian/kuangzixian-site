@@ -47,6 +47,7 @@
       boardgames: "boardgames", games: "boardgames",
       sites: "sites", links: "sites", friends: "sites",
       guojiadui: "guojiadui", gjd: "guojiadui",
+      "btc-oldcoins": "btc-oldcoins", btc: "btc-oldcoins", oldcoins: "btc-oldcoins",
       guestbook: "guestbook",
       profile: "profile", projects: "profile", social: "profile",
       "git-wrapped": "profile", gitwrapped: "profile", wrapped: "profile",
@@ -73,6 +74,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/qzone.css">
   <link rel="stylesheet" href="css/guojiadui.css">
+  <link rel="stylesheet" href="css/btc-oldcoins.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -219,6 +221,7 @@
         <a class="qz-tab" role="tab" data-tab="boardgames" href="#boardgames" aria-controls="boardgames"><span class="zh">桌游</span><span class="en-only">Games</span></a>
         <a class="qz-tab" role="tab" data-tab="sites" href="#sites" aria-controls="sites"><span class="zh">推荐网站</span><span class="en-only">Sites</span></a>
         <a class="qz-tab" role="tab" data-tab="guojiadui" href="#guojiadui" aria-controls="guojiadui"><span class="zh">国家队</span><span class="en-only">State funds</span></a>
+        <a class="qz-tab" role="tab" data-tab="btc-oldcoins" href="#btc-oldcoins" aria-controls="btc-oldcoins"><span class="zh">BTC 老钱包</span><span class="en-only">Old BTC</span></a>
         <a class="qz-tab" role="tab" data-tab="guestbook" href="#guestbook" aria-controls="guestbook"><span class="zh">留言板</span><span class="en-only">Guestbook</span></a>
         <a class="qz-tab" role="tab" data-tab="profile" href="#profile" aria-controls="profile"><span class="zh">个人档</span><span class="en-only">Profile</span></a>
       </nav>
@@ -1829,6 +1832,20 @@
       <noscript><p class="gjd-loading">JavaScript is required for the charts. Data: <a href="data/guojiadui/flows.json">flows.json</a> · <a href="data/guojiadui/holdings.json">holdings.json</a></p></noscript>
     </section>
 
+        <section id="btc-oldcoins" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h2>BTC 老钱包</h2>
+        <span class="en">Dormant bitcoin</span>
+      </div>
+      <p class="lede boc-lede zh">5 年以上没动过的比特币一转出就记下来，重点盯 10 年以上的老币和 2009–2010 年的早期矿工。数据直接来自区块链。</p>
+      <p class="lede boc-lede en-only">Bitcoin that sat still for 5+ years and then moves, with a focus on 10y+ coins and 2009–2010 miners. Read straight from the blockchain.</p>
+      <div id="bocApp" class="boc" aria-live="polite">
+        <p class="boc-loading zh">图表加载中…</p>
+        <p class="boc-loading en-only">Loading charts…</p>
+      </div>
+      <noscript><p class="boc-loading">JavaScript is required for the charts. Data: <a href="data/btc-oldcoins/oldcoins.json">oldcoins.json</a> · <a href="data/btc-oldcoins/notable.json">notable.json</a></p></noscript>
+    </section>
+
         <section id="writing" class="tab-panel" role="tabpanel">
       <div class="section-head">
         <h2>日志</h2>
@@ -2046,5 +2063,6 @@
   <script src="js/sites.js"></script>
   <script src="js/boardgames.js"></script>
   <script src="js/guojiadui.js"></script>
+  <script src="js/btc-oldcoins.js"></script>
 </body>
 </html>

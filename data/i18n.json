@@ -879,6 +879,13 @@
       "es": "Flujos de fondos estatales",
       "ko": "국가대 동향",
       "ja": "国家隊の動き"
+    },
+    "btc_oldcoins_head": {
+      "zh": "BTC 老钱包",
+      "en": "Dormant bitcoin",
+      "es": "Bitcoin dormido",
+      "ko": "BTC 오래된 지갑",
+      "ja": "BTC 古いウォレット"
     }
   },
   "pairs": [
@@ -2498,6 +2505,20 @@
       "es": "Cargando gráficos…",
       "ko": "차트 불러오는 중…",
       "ja": "グラフを読み込み中…"
+    },
+    {
+      "zh": "BTC 老钱包",
+      "en": "Old BTC",
+      "es": "BTC antiguo",
+      "ko": "오래된 BTC",
+      "ja": "古いBTC"
+    },
+    {
+      "zh": "5 年以上没动过的比特币一转出就记下来，重点盯 10 年以上的老币和 2009–2010 年的早期矿工。数据直接来自区块链。",
+      "en": "Bitcoin that sat still for 5+ years and then moves, with a focus on 10y+ coins and 2009–2010 miners. Read straight from the blockchain.",
+      "es": "Bitcoin que llevaba 5+ años quieto y de repente se mueve, con foco en monedas de 10+ años y mineros de 2009–2010. Datos leídos directamente de la cadena de bloques.",
+      "ko": "5년 넘게 움직이지 않다가 이동한 비트코인을 기록합니다. 10년 이상 된 코인과 2009–2010년 초기 채굴자를 중점적으로 봅니다. 데이터는 블록체인에서 직접 읽습니다.",
+      "ja": "5 年以上動かなかったビットコインが動いたら記録します。10 年超のコインと 2009–2010 年の初期マイナーに注目。データはブロックチェーンから直接読み取っています。"
     }
   ]
 }
