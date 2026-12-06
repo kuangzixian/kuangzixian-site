@@ -340,6 +340,8 @@
     });
     if (D.price_now && days.length) prices[prices.length - 1] = prices[prices.length - 1] || D.price_now.usd;
     o.legend.data = [t("t1"), t("t2"), t("t3"), t("priceLine")];
+    o.legend.top = null; o.legend.bottom = 0;
+    o.grid = { left: 8, right: 12, top: 28, bottom: 30, containLabel: true };
     o.xAxis = { type: "category", data: days.map(function (d) { return d.slice(5).replace("-", "/"); }), axisLabel: { color: o._muted, fontSize: 11 }, axisLine: { lineStyle: { color: o._line } } };
     o.yAxis = [
       { type: "value", name: "BTC", nameTextStyle: { color: o._muted, fontSize: 11 }, axisLabel: { color: o._muted, fontSize: 11 }, splitLine: { lineStyle: { color: o._line, opacity: 0.35 } } },
