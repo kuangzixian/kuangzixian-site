@@ -59,6 +59,7 @@ EARLY_HEIGHT = 100_000    # funded in 2009–2010 (block 100000 = 2010-12-29)
 EVENT_MIN_BTC = 0.5       # events listed individually (smaller ones only count in daily totals)
 RECENT_BLOCKS = 4320      # ~30 days of txid prefixes kept to skip young inputs
 CHUNK = 24                # blocks per atomic save
+WE_BUDGET = 80            # WalletExplorer lookups per run
 THREADS = 12
 YEAR = 365.25 * 86400
 BJ = timezone(timedelta(hours=8))
@@ -560,7 +561,10 @@ def scan_block(h, raw, cache: Cache, recent: Recent, pool, block_hash):
     return btime, events, day
 
 
-def classify(ev, labels, cache: Cache, recheck: bool):
+_we_budget = [0]
+
+
+def classify(ev, labels, cache: Cache, use_we: bool):
     lab = labels.get("addresses", {})
     frm = set(ev.get("from", []))
     ex_btc = 0.0
@@ -570,9 +574,11 @@ def classify(ev, labels, cache: Cache, recheck: bool):
         a, v = o[0], o[1]
         label = lab.get(a)
         src = "bitinfocharts" if label else None
-        if not label and a and a[:1] in "13b" and v >= 0.5 and n_we < 3 and (ev["btc"] >= 10 or (ev["btc"] >= 1 and ev["age"] >= 10)):
+        if (use_we and not label and a and a[:1] in "13b" and v >= 0.5 and n_we < 3 and _we_budget[0] > 0
+                and (ev["btc"] >= 10 or (ev["btc"] >= 1 and ev["age"] >= 10))):
             n_we += 1
-            label = we_label(cache, a, 86400 if recheck else None)
+            _we_budget[0] -= 1
+            label = we_label(cache, a, 86400)
             src = "walletexplorer" if label else None
         o[2] = [label, src] if label else None
         if is_exchange(label):
@@ -650,7 +656,7 @@ def run_range(st, heights, cache, recent, pool, labels, deadline=None):
             for e in buf_events:
                 e["price"] = price_for(st, e["t"])
                 e["usd"] = round(e["btc"] * e["price"]) if e["price"] else None
-                classify(e, labels, cache, recheck=False)
+                classify(e, labels, cache, use_we=False)
             have = {e["txid"] for e in st["events"]}
             fresh = [e for e in buf_events if e["txid"] not in have]
             st["events"].extend(fresh)
@@ -698,11 +704,14 @@ def main():
         recent.load(new_heights[0])
         new_events += run_range(st, new_heights, cache, recent, pool, labels)
 
-    # re-check labels of recent events (deposit addresses get clustered after the exchange spends them)
-    cutoff = time.time() - 14 * 86400
-    for e in st["events"]:
-        if e["t"] >= cutoff and e["btc"] >= 1 and e.get("kind") != "exchange":
-            classify(e, labels, cache, recheck=True)
+    # WalletExplorer labels: a fresh address is only clustered after its owner spends from it
+    # (exchanges sweep deposits within hours), so look up outputs of events 6h–14d old, at most
+    # WE_BUDGET lookups per run, each address re-checked at most once a day.
+    _we_budget[0] = WE_BUDGET
+    now = time.time()
+    for e in sorted(st["events"], key=lambda x: -x["btc"]):
+        if now - 14 * 86400 <= e["t"] <= now - 6 * 3600 and e["btc"] >= 1 and e.get("kind") != "exchange":
+            classify(e, labels, cache, use_we=True)
 
     # Backfill: fill every missing height in [target, tip], oldest first (the txid-prefix
     # filter then skips more inputs as it warms up). Stops at the time budget.
