@@ -628,5 +628,11 @@
     "es": "Novela documental",
     "ko": "실화 소설",
     "ja": "ノンフィクション小説"
+  },
+  "女性人物": {
+    "en": "Female figures",
+    "es": "Figuras femeninas",
+    "ko": "여성 인물",
+    "ja": "女性人物"
   }
 }

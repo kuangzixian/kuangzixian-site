@@ -1,13 +1,13 @@
 {
   "source": "微信读书",
-  "retrieved_at": "2026-12-02T17:42:00+08:00",
+  "retrieved_at": "2026-12-07T10:18:00+08:00",
   "timezone": "Asia/Shanghai",
   "privacy_note": "已排除微信读书中标记为私密（secret=1）的条目，以及「文章收藏」入口。官方阅读统计为账号汇总口径，可能包含未出现在公开书架上的阅读记录；书单、封面、划线和想法只来自公开书架。",
   "stats": {
     "overall": {
-      "total_read_time_sec": 4597910,
-      "total_read_time": "1277小时11分钟",
-      "read_days": 2019,
+      "total_read_time_sec": 4615758,
+      "total_read_time": "1282小时9分钟",
+      "read_days": 2023,
       "books_read": 379,
       "books_finished": 108,
       "notes": 1545,
@@ -17,14 +17,14 @@
         {
           "title": "文学",
           "reading_count": 59,
-          "reading_time_sec": 738677,
-          "reading_time": "205小时11分钟"
+          "reading_time_sec": 739550,
+          "reading_time": "205小时25分钟"
         },
         {
           "title": "影视原著",
           "reading_count": 36,
-          "reading_time_sec": 723470,
-          "reading_time": "200小时57分钟"
+          "reading_time_sec": 723499,
+          "reading_time": "200小时58分钟"
         },
         {
           "title": "计算机",
@@ -41,13 +41,13 @@
         {
           "title": "社会小说",
           "reading_count": 27,
-          "reading_time_sec": 318553,
-          "reading_time": "88小时29分钟"
+          "reading_time_sec": 334104,
+          "reading_time": "92小时48分钟"
         },
         {
           "title": "历史",
           "reading_count": 12,
-          "reading_time_sec": 242769,
+          "reading_time_sec": 242798,
           "reading_time": "67小时26分钟"
         }
       ],
@@ -56,10 +56,10 @@
       "prefer_bar_max_sec": 1180221
     },
     "year_2026": {
-      "total_read_time_sec": 871835,
-      "total_read_time": "242小时10分钟",
-      "read_days": 245,
-      "day_average_sec": 2594,
+      "total_read_time_sec": 889683,
+      "total_read_time": "247小时8分钟",
+      "read_days": 249,
+      "day_average_sec": 2609,
       "day_average": "43分钟",
       "books_read": 42,
       "books_finished": 11,
@@ -69,14 +69,14 @@
         {
           "title": "文学",
           "reading_count": 9,
-          "reading_time_sec": 154108,
-          "reading_time": "42小时48分钟"
+          "reading_time_sec": 154981,
+          "reading_time": "43小时3分钟"
         },
         {
           "title": "社会小说",
           "reading_count": 7,
-          "reading_time_sec": 126660,
-          "reading_time": "35小时11分钟"
+          "reading_time_sec": 142211,
+          "reading_time": "39小时30分钟"
         },
         {
           "title": "影视原著",
@@ -105,12 +105,12 @@
       ]
     },
     "month_2026_12": {
-      "total_read_time_sec": 9420,
-      "total_read_time": "2小时37分钟",
-      "read_days": 2,
-      "day_average_sec": 4710,
-      "day_average": "1小时18分钟",
-      "books_read": 1,
+      "total_read_time_sec": 27268,
+      "total_read_time": "7小时34分钟",
+      "read_days": 6,
+      "day_average_sec": 3895,
+      "day_average": "1小时4分钟",
+      "books_read": 2,
       "books_finished": 0,
       "notes": 0,
       "prefer_category_word": "偏好阅读社会小说"
@@ -124,8 +124,8 @@
       "category": "精品小说-社会小说",
       "cover_local": "images/books/b-3300235851.jpg",
       "readerLink": "https://weread.qq.com/web/reader/2a532b30813abc2a1g0115b9",
-      "progress": 19,
-      "last_read": "2026-12-02",
+      "progress": 52,
+      "last_read": "2026-12-07",
       "reread": false,
       "finish_date": null
     },
@@ -136,8 +136,8 @@
       "category": "文学-外国文学",
       "cover_local": "images/books/b-23562201.jpg",
       "readerLink": "https://weread.qq.com/web/reader/1c132a20716787d91c1a374",
-      "progress": 20,
-      "last_read": "2026-11-30",
+      "progress": 25,
+      "last_read": "2026-12-07",
       "reread": false,
       "finish_date": null
     },
@@ -472,7 +472,7 @@
     }
   ],
   "public_shelf": {
-    "books": 182,
+    "books": 183,
     "albums": 2,
     "excluded_secret_books": 8,
     "excluded_secret_albums": 0,
@@ -480,6 +480,7 @@
     "category_counts": {
       "精品小说": 19,
       "文学": 20,
+      "人物传记": 2,
       "计算机": 62,
       "有声书": 2,
       "期刊杂志": 2,
@@ -494,7 +495,6 @@
       "哲学宗教": 3,
       "教育学习": 3,
       "科学技术": 5,
-      "人物传记": 1,
       "心理": 3,
       "医学健康": 1,
       "生活百科": 1
@@ -508,7 +508,7 @@
         "cover_local": "images/books/b-3300235851.jpg",
         "category": "精品小说",
         "category_full": "精品小说-社会小说",
-        "last_read": "2026-12-02",
+        "last_read": "2026-12-07",
         "finished": false,
         "readerLink": "https://weread.qq.com/web/reader/2a532b30813abc2a1g0115b9",
         "deepLink": "https://weread.qq.com/book-detail?type=1&v=2a532b30813abc2a1g0115b9"
@@ -521,10 +521,23 @@
         "cover_local": "images/books/b-23562201.jpg",
         "category": "文学",
         "category_full": "文学-外国文学",
-        "last_read": "2026-11-30",
+        "last_read": "2026-12-07",
         "finished": false,
         "readerLink": "https://weread.qq.com/web/reader/1c132a20716787d91c1a374",
         "deepLink": "https://weread.qq.com/book-detail?type=1&v=1c132a20716787d91c1a374"
+      },
+      {
+        "kind": "book",
+        "id": "39609596",
+        "title": "柳如是别传（上、中、下）",
+        "author": "陈寅恪",
+        "cover_local": "images/books/b-39609596.jpg",
+        "category": "人物传记",
+        "category_full": "人物传记-女性人物",
+        "last_read": "2026-12-03",
+        "finished": false,
+        "readerLink": "https://weread.qq.com/web/reader/9ba32210725c64fc9baa718",
+        "deepLink": "https://weread.qq.com/book-detail?type=1&v=9ba32210725c64fc9baa718"
       },
       {
         "kind": "book",
