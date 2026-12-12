@@ -55,7 +55,7 @@
     s = s.replace(/`([^`]+)`/g, function (_, c) {
       return "<code>" + c + "</code>";
     });
-    s = s.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, function (_, alt, url) {
+    s = s.replace(/!\[([^\]]*)\]\(((?:https?:|/)[^)\s]+)\)/g, function (_, alt, url) {
       return '<img src="' + url + '" alt="' + alt + '" loading="lazy">';
     });
     s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, function (_, text, url) {

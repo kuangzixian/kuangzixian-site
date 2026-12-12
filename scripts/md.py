@@ -60,7 +60,7 @@ def _inline_md(s: str) -> str:
     )
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(
-        r"!\[([^\]]*)\]\((https?:[^)\s]+)\)",
+        r"!\[([^\]]*)\]\(((?:https?:|/)[^)\s]+)\)",
         r'<img src="\2" alt="\1" loading="lazy">',
         s,
     )
