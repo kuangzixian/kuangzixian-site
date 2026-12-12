@@ -269,13 +269,13 @@ def original_note_html(chat: dict, loc: str) -> str:
         link = i18n_lib.t_ui("chinese_version", loc)
         return (
             f'<p class="post-original-note">{escape_html(note)} '
-            f'<a href="{attr(href)}">{escape_html(link)}</a></p>'
+            f'<a href="{attr(href)}" hreflang="zh-CN" lang="zh-CN">{escape_html(link)}</a></p>'
         )
     note = i18n_lib.t_ui("original_conversation", loc)
     link = i18n_lib.t_ui("original_link", loc)
     return (
         f'<p class="post-original-note">{escape_html(note)} '
-        f'<a href="{attr(href)}">{escape_html(link)}</a></p>'
+        f'<a href="{attr(href)}" hreflang="zh-CN" lang="zh-CN">{escape_html(link)}</a></p>'
     )
 
 

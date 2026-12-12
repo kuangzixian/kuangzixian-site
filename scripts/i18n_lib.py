@@ -377,7 +377,21 @@ def localize_internal_hrefs(html: str, loc: str) -> str:
             return f"href={q}{dest}{q}"
         return m.group(0)
 
-    return re.sub(r'href=([\'"])([^\'"]+)\1', fix, html)
+    # Links that deliberately point at the Chinese page (the "Read the Chinese
+    # translation" note) carry hreflang="zh-CN" and must stay on the zh root path.
+    keep_zh = re.compile(r'<a\b[^>]*\bhreflang=(["\'])zh-CN\1[^>]*>')
+
+    def stash(m):
+        tag = m.group(0)
+        held.append(tag)
+        return f"\x00ZHLINK{len(held) - 1}\x00"
+
+    held: list[str] = []
+    html = keep_zh.sub(stash, html)
+    html = re.sub(r'href=([\'"])([^\'"]+)\1', fix, html)
+    for idx, tag in enumerate(held):
+        html = html.replace(f"\x00ZHLINK{idx}\x00", tag)
+    return html
 
 
 def hreflang_tags(path: str) -> str:
