@@ -192,14 +192,14 @@
   "reading": {
     "source": "微信读书",
     "detail_file": "/data/reading.json",
-    "retrieved_at": "2026-12-07T10:18:00+08:00",
+    "retrieved_at": "2026-12-14T10:12:00+08:00",
     "privacy_note": "已排除微信读书中标记为私密（secret=1）的条目，以及「文章收藏」入口。官方阅读统计为账号汇总口径，可能包含未出现在公开书架上的阅读记录；书单、封面、划线和想法只来自公开书架。",
     "stats": {
       "overall": {
-        "total_read_time_sec": 4615758,
-        "total_read_time": "1282小时9分钟",
-        "read_days": 2023,
-        "books_read": 379,
+        "total_read_time_sec": 4626500,
+        "total_read_time": "1285小时8分钟",
+        "read_days": 2030,
+        "books_read": 382,
         "books_finished": 108,
         "notes": 1545,
         "prefer_category_word": "偏好阅读文学",
@@ -208,20 +208,20 @@
           {
             "title": "文学",
             "reading_count": 59,
-            "reading_time_sec": 739550,
-            "reading_time": "205小时25分钟"
+            "reading_time_sec": 745318,
+            "reading_time": "207小时1分钟"
           },
           {
             "title": "影视原著",
             "reading_count": 36,
-            "reading_time_sec": 723499,
-            "reading_time": "200小时58分钟"
+            "reading_time_sec": 723638,
+            "reading_time": "201小时0分钟"
           },
           {
             "title": "计算机",
             "reading_count": 91,
-            "reading_time_sec": 499860,
-            "reading_time": "138小时51分钟"
+            "reading_time_sec": 500103,
+            "reading_time": "138小时55分钟"
           },
           {
             "title": "经济理财",
@@ -232,8 +232,8 @@
           {
             "title": "社会小说",
             "reading_count": 27,
-            "reading_time_sec": 334104,
-            "reading_time": "92小时48分钟"
+            "reading_time_sec": 344353,
+            "reading_time": "95小时39分钟"
           },
           {
             "title": "历史",
@@ -244,15 +244,15 @@
         ],
         "registered_at": "2015-10-10",
         "read_rate_percent": 86,
-        "prefer_bar_max_sec": 1180221
+        "prefer_bar_max_sec": 1180449
       },
       "year_2026": {
-        "total_read_time_sec": 889683,
-        "total_read_time": "247小时8分钟",
-        "read_days": 249,
-        "day_average_sec": 2609,
+        "total_read_time_sec": 900425,
+        "total_read_time": "250小时7分钟",
+        "read_days": 256,
+        "day_average_sec": 2587,
         "day_average": "43分钟",
-        "books_read": 42,
+        "books_read": 46,
         "books_finished": 11,
         "notes": 54,
         "prefer_category_word": "偏好阅读文学",
@@ -260,14 +260,14 @@
           {
             "title": "文学",
             "reading_count": 9,
-            "reading_time_sec": 154981,
-            "reading_time": "43小时3分钟"
+            "reading_time_sec": 160642,
+            "reading_time": "44小时37分钟"
           },
           {
             "title": "社会小说",
             "reading_count": 7,
-            "reading_time_sec": 142211,
-            "reading_time": "39小时30分钟"
+            "reading_time_sec": 152460,
+            "reading_time": "42小时21分钟"
           },
           {
             "title": "影视原著",
@@ -296,12 +296,12 @@
         ]
       },
       "month_2026_12": {
-        "total_read_time_sec": 27268,
-        "total_read_time": "7小时34分钟",
-        "read_days": 6,
-        "day_average_sec": 3895,
-        "day_average": "1小时4分钟",
-        "books_read": 2,
+        "total_read_time_sec": 38010,
+        "total_read_time": "10小时33分钟",
+        "read_days": 13,
+        "day_average_sec": 2715,
+        "day_average": "45分钟",
+        "books_read": 6,
         "books_finished": 0,
         "notes": 0,
         "prefer_category_word": "偏好阅读社会小说"
@@ -315,40 +315,40 @@
     },
     "currently_reading": [
       {
-        "title": "问心三部曲（追问+初心+撕裂）",
-        "author": "丁捷",
-        "progress": 52,
-        "last_read": "2026-12-07"
-      },
-      {
         "title": "尤利西斯（全2册）（人文经典·名著名译丛书）",
         "author": "[爱尔兰]詹姆斯·乔伊斯",
-        "progress": 25,
-        "last_read": "2026-12-07"
+        "progress": 44,
+        "last_read": "2026-12-14"
       },
       {
-        "title": "Vibe Coding：AI 编程时代的认知重构",
-        "author": "张昕东",
-        "progress": 25,
-        "last_read": "2026-11-29"
+        "title": "三体全集（全三册）",
+        "author": "刘慈欣",
+        "progress": 86,
+        "last_read": "2026-12-13"
       },
       {
-        "title": "经济学原理（超值白金版）",
-        "author": "[英]马歇尔",
+        "title": "文城",
+        "author": "余华",
         "progress": 1,
-        "last_read": "2026-11-18"
+        "last_read": "2026-12-12"
+      },
+      {
+        "title": "三国演义（人民文学版）",
+        "author": "[明]罗贯中",
+        "progress": 32,
+        "last_read": "2026-12-10"
+      },
+      {
+        "title": "北洋夜行记",
+        "author": "金醉 魔宙",
+        "progress": 3,
+        "last_read": "2026-12-09"
       },
       {
         "title": "面纱（珍藏版）",
         "author": "[英]W.毛姆·萨默塞特",
         "progress": 9,
-        "last_read": "2026-11-18"
-      },
-      {
-        "title": "因为独特",
-        "author": "李翔",
-        "progress": 15,
-        "last_read": "2026-11-18"
+        "last_read": "2026-12-08"
       }
     ],
     "finished_on_public_shelf": [
@@ -369,12 +369,18 @@
         "author": "杰伊·麦克格瑞恩",
         "finish_date": "2021-11-26",
         "progress": 86
+      },
+      {
+        "title": "三体全集（全三册）",
+        "author": "刘慈欣",
+        "finish_date": "2019-11-20",
+        "progress": 86
       }
     ],
     "notebooks": {
       "total_books_with_notes": 214,
       "total_note_count": 1545,
-      "public_shelf_books_with_notes": 72,
+      "public_shelf_books_with_notes": 73,
       "note_count_formula": "reviewCount + noteCount + bookmarkCount"
     }
   }
