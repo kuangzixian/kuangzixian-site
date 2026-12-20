@@ -309,6 +309,24 @@ def article_html(chat: dict, loc: str = "zh") -> str:
     )
 
 
+ASSISTANT_AUTHOR_URLS = (
+    (("chatgpt", "gpt", "openai"), "https://chatgpt.com/"),
+    (("claude", "anthropic"), "https://claude.ai/"),
+    (("gemini",), "https://gemini.google.com/"),
+    (("grok",), "https://grok.com/"),
+    (("deepseek",), "https://www.deepseek.com/"),
+)
+
+
+def assistant_author_url(name: str) -> str:
+    """Official product URL for an AI assistant author; falls back to the site root."""
+    key = (name or "").strip().lower()
+    for tokens, url in ASSISTANT_AUTHOR_URLS:
+        if any(t in key for t in tokens):
+            return url
+    return f"{SITE}/"
+
+
 def json_ld(chat: dict, loc: str = "zh") -> str:
     title = i18n_lib.pick(chat, "title", loc) or chat.get("title") or ""
     summary = i18n_lib.pick(chat, "summary", loc) or title
@@ -341,16 +359,25 @@ def json_ld(chat: dict, loc: str = "zh") -> str:
         comments.append(
             {
                 "@type": "Comment",
-                "author": {"@type": "Person", "name": "匡子闲", "@id": PERSON_ID},
+                "author": {"@type": "Person", "name": "匡子闲", "@id": PERSON_ID, "url": f"{SITE}/"},
+                "datePublished": published,
                 "text": i18n_lib.pick(chat, "prompt", loc) or chat.get("prompt") or "",
             }
         )
     for msg in visible_messages(chat):
         if msg.get("role") == "assistant":
-            author: dict = {"@type": "Organization", "name": msg.get("name") or "GPT"}
+            name = msg.get("name") or "GPT"
+            author: dict = {"@type": "Organization", "name": name, "url": assistant_author_url(name)}
         else:
-            author = {"@type": "Person", "name": msg.get("name") or "匡子闲", "@id": PERSON_ID}
-        comments.append({"@type": "Comment", "author": author, "text": i18n_lib.pick(msg, "content", loc) or ""})
+            author = {"@type": "Person", "name": msg.get("name") or "匡子闲", "@id": PERSON_ID, "url": f"{SITE}/"}
+        comments.append(
+            {
+                "@type": "Comment",
+                "author": author,
+                "datePublished": msg.get("datetime") or msg.get("date") or published,
+                "text": i18n_lib.pick(msg, "content", loc) or "",
+            }
+        )
     data = {
         "@context": "https://schema.org",
         "@type": "DiscussionForumPosting",
