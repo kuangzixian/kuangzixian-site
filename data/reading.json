@@ -1,13 +1,13 @@
 {
   "source": "微信读书",
-  "retrieved_at": "2026-12-14T10:12:00+08:00",
+  "retrieved_at": "2026-12-21T10:15:00+08:00",
   "timezone": "Asia/Shanghai",
   "privacy_note": "已排除微信读书中标记为私密（secret=1）的条目，以及「文章收藏」入口。官方阅读统计为账号汇总口径，可能包含未出现在公开书架上的阅读记录；书单、封面、划线和想法只来自公开书架。",
   "stats": {
     "overall": {
-      "total_read_time_sec": 4626500,
-      "total_read_time": "1285小时8分钟",
-      "read_days": 2030,
+      "total_read_time_sec": 4633402,
+      "total_read_time": "1287小时3分钟",
+      "read_days": 2037,
       "books_read": 382,
       "books_finished": 108,
       "notes": 1545,
@@ -17,8 +17,8 @@
         {
           "title": "文学",
           "reading_count": 59,
-          "reading_time_sec": 745318,
-          "reading_time": "207小时1分钟"
+          "reading_time_sec": 751681,
+          "reading_time": "208小时48分钟"
         },
         {
           "title": "影视原著",
@@ -41,8 +41,8 @@
         {
           "title": "社会小说",
           "reading_count": 27,
-          "reading_time_sec": 344353,
-          "reading_time": "95小时39分钟"
+          "reading_time_sec": 350716,
+          "reading_time": "97小时25分钟"
         },
         {
           "title": "历史",
@@ -53,15 +53,15 @@
       ],
       "registered_at": "2015-10-10",
       "read_rate_percent": 86,
-      "prefer_bar_max_sec": 1180449
+      "prefer_bar_max_sec": 1180702
     },
     "year_2026": {
-      "total_read_time_sec": 900425,
-      "total_read_time": "250小时7分钟",
-      "read_days": 256,
-      "day_average_sec": 2587,
-      "day_average": "43分钟",
-      "books_read": 46,
+      "total_read_time_sec": 907327,
+      "total_read_time": "252小时2分钟",
+      "read_days": 263,
+      "day_average_sec": 2555,
+      "day_average": "42分钟",
+      "books_read": 47,
       "books_finished": 11,
       "notes": 54,
       "prefer_category_word": "偏好阅读文学",
@@ -69,14 +69,14 @@
         {
           "title": "文学",
           "reading_count": 9,
-          "reading_time_sec": 160642,
-          "reading_time": "44小时37分钟"
+          "reading_time_sec": 167005,
+          "reading_time": "46小时23分钟"
         },
         {
           "title": "社会小说",
           "reading_count": 7,
-          "reading_time_sec": 152460,
-          "reading_time": "42小时21分钟"
+          "reading_time_sec": 158823,
+          "reading_time": "44小时7分钟"
         },
         {
           "title": "影视原著",
@@ -86,9 +86,9 @@
         },
         {
           "title": "男生小说",
-          "reading_count": 4,
-          "reading_time_sec": 490717,
-          "reading_time": "136小时18分钟"
+          "reading_count": 5,
+          "reading_time_sec": 491248,
+          "reading_time": "136小时27分钟"
         },
         {
           "title": "古言精品",
@@ -105,12 +105,12 @@
       ]
     },
     "month_2026_12": {
-      "total_read_time_sec": 38010,
-      "total_read_time": "10小时33分钟",
-      "read_days": 13,
-      "day_average_sec": 2715,
-      "day_average": "45分钟",
-      "books_read": 6,
+      "total_read_time_sec": 44912,
+      "total_read_time": "12小时28分钟",
+      "read_days": 20,
+      "day_average_sec": 2138,
+      "day_average": "35分钟",
+      "books_read": 7,
       "books_finished": 0,
       "notes": 0,
       "prefer_category_word": "偏好阅读社会小说"
@@ -124,8 +124,20 @@
       "category": "文学-外国文学",
       "cover_local": "images/books/b-23562201.jpg",
       "readerLink": "https://weread.qq.com/web/reader/1c132a20716787d91c1a374",
-      "progress": 44,
-      "last_read": "2026-12-14",
+      "progress": 67,
+      "last_read": "2026-12-21",
+      "reread": false,
+      "finish_date": null
+    },
+    {
+      "bookId": "3300020525",
+      "title": "文城",
+      "author": "余华",
+      "category": "精品小说-社会小说",
+      "cover_local": "images/books/b-3300020525.jpg",
+      "readerLink": "https://weread.qq.com/web/reader/dbc32e60813ab6e84g0159d0",
+      "progress": 1,
+      "last_read": "2026-12-15",
       "reread": false,
       "finish_date": null
     },
@@ -140,18 +152,6 @@
       "last_read": "2026-12-13",
       "reread": true,
       "finish_date": "2019-11-20"
-    },
-    {
-      "bookId": "3300020525",
-      "title": "文城",
-      "author": "余华",
-      "category": "精品小说-社会小说",
-      "cover_local": "images/books/b-3300020525.jpg",
-      "readerLink": "https://weread.qq.com/web/reader/dbc32e60813ab6e84g0159d0",
-      "progress": 1,
-      "last_read": "2026-12-12",
-      "reread": false,
-      "finish_date": null
     },
     {
       "bookId": "29855984",
@@ -483,14 +483,14 @@
     }
   ],
   "public_shelf": {
-    "books": 183,
+    "books": 184,
     "albums": 2,
     "excluded_secret_books": 8,
     "excluded_secret_albums": 0,
     "excluded_mp_article_collection": true,
     "category_counts": {
       "文学": 20,
-      "精品小说": 20,
+      "精品小说": 21,
       "男生小说": 1,
       "有声书": 2,
       "期刊杂志": 2,
@@ -519,10 +519,49 @@
         "cover_local": "images/books/b-23562201.jpg",
         "category": "文学",
         "category_full": "文学-外国文学",
-        "last_read": "2026-12-14",
+        "last_read": "2026-12-21",
         "finished": false,
         "readerLink": "https://weread.qq.com/web/reader/1c132a20716787d91c1a374",
         "deepLink": "https://weread.qq.com/book-detail?type=1&v=1c132a20716787d91c1a374"
+      },
+      {
+        "kind": "book",
+        "id": "3300063510",
+        "title": "劣根",
+        "author": "峭石",
+        "cover_local": "images/books/b-3300063510.jpg",
+        "category": "精品小说",
+        "category_full": "精品小说-社会小说",
+        "last_read": "2026-12-18",
+        "finished": false,
+        "readerLink": "https://weread.qq.com/web/reader/4c4329d0813ab7f4fg010d21",
+        "deepLink": "https://weread.qq.com/book-detail?type=1&v=4c4329d0813ab7f4fg010d21"
+      },
+      {
+        "kind": "book",
+        "id": "3300020525",
+        "title": "文城",
+        "author": "余华",
+        "cover_local": "images/books/b-3300020525.jpg",
+        "category": "精品小说",
+        "category_full": "精品小说-社会小说",
+        "last_read": "2026-12-15",
+        "finished": false,
+        "readerLink": "https://weread.qq.com/web/reader/dbc32e60813ab6e84g0159d0",
+        "deepLink": "https://weread.qq.com/book-detail?type=1&v=dbc32e60813ab6e84g0159d0"
+      },
+      {
+        "kind": "book",
+        "id": "35090602",
+        "title": "天之下",
+        "author": "三弦",
+        "cover_local": "images/books/b-35090602.jpg",
+        "category": "男生小说",
+        "category_full": "男生小说-仙侠武侠",
+        "last_read": "2026-12-15",
+        "finished": false,
+        "readerLink": "https://weread.qq.com/web/reader/4de326a0721770aa4de95f4",
+        "deepLink": "https://weread.qq.com/book-detail?type=1&v=4de326a0721770aa4de95f4"
       },
       {
         "kind": "book",
@@ -536,32 +575,6 @@
         "finished": true,
         "readerLink": "https://weread.qq.com/web/reader/ce032b305a9bc1ce0b0dd2a",
         "deepLink": "https://weread.qq.com/book-detail?type=1&v=ce032b305a9bc1ce0b0dd2a"
-      },
-      {
-        "kind": "book",
-        "id": "35090602",
-        "title": "天之下",
-        "author": "三弦",
-        "cover_local": "images/books/b-35090602.jpg",
-        "category": "男生小说",
-        "category_full": "男生小说-仙侠武侠",
-        "last_read": "2026-12-12",
-        "finished": false,
-        "readerLink": "https://weread.qq.com/web/reader/4de326a0721770aa4de95f4",
-        "deepLink": "https://weread.qq.com/book-detail?type=1&v=4de326a0721770aa4de95f4"
-      },
-      {
-        "kind": "book",
-        "id": "3300020525",
-        "title": "文城",
-        "author": "余华",
-        "cover_local": "images/books/b-3300020525.jpg",
-        "category": "精品小说",
-        "category_full": "精品小说-社会小说",
-        "last_read": "2026-12-12",
-        "finished": false,
-        "readerLink": "https://weread.qq.com/web/reader/dbc32e60813ab6e84g0159d0",
-        "deepLink": "https://weread.qq.com/book-detail?type=1&v=dbc32e60813ab6e84g0159d0"
       },
       {
         "kind": "book",

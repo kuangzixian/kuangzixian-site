@@ -192,13 +192,13 @@
   "reading": {
     "source": "微信读书",
     "detail_file": "/data/reading.json",
-    "retrieved_at": "2026-12-14T10:12:00+08:00",
+    "retrieved_at": "2026-12-21T10:15:00+08:00",
     "privacy_note": "已排除微信读书中标记为私密（secret=1）的条目，以及「文章收藏」入口。官方阅读统计为账号汇总口径，可能包含未出现在公开书架上的阅读记录；书单、封面、划线和想法只来自公开书架。",
     "stats": {
       "overall": {
-        "total_read_time_sec": 4626500,
-        "total_read_time": "1285小时8分钟",
-        "read_days": 2030,
+        "total_read_time_sec": 4633402,
+        "total_read_time": "1287小时3分钟",
+        "read_days": 2037,
         "books_read": 382,
         "books_finished": 108,
         "notes": 1545,
@@ -208,8 +208,8 @@
           {
             "title": "文学",
             "reading_count": 59,
-            "reading_time_sec": 745318,
-            "reading_time": "207小时1分钟"
+            "reading_time_sec": 751681,
+            "reading_time": "208小时48分钟"
           },
           {
             "title": "影视原著",
@@ -232,8 +232,8 @@
           {
             "title": "社会小说",
             "reading_count": 27,
-            "reading_time_sec": 344353,
-            "reading_time": "95小时39分钟"
+            "reading_time_sec": 350716,
+            "reading_time": "97小时25分钟"
           },
           {
             "title": "历史",
@@ -244,15 +244,15 @@
         ],
         "registered_at": "2015-10-10",
         "read_rate_percent": 86,
-        "prefer_bar_max_sec": 1180449
+        "prefer_bar_max_sec": 1180702
       },
       "year_2026": {
-        "total_read_time_sec": 900425,
-        "total_read_time": "250小时7分钟",
-        "read_days": 256,
-        "day_average_sec": 2587,
-        "day_average": "43分钟",
-        "books_read": 46,
+        "total_read_time_sec": 907327,
+        "total_read_time": "252小时2分钟",
+        "read_days": 263,
+        "day_average_sec": 2555,
+        "day_average": "42分钟",
+        "books_read": 47,
         "books_finished": 11,
         "notes": 54,
         "prefer_category_word": "偏好阅读文学",
@@ -260,14 +260,14 @@
           {
             "title": "文学",
             "reading_count": 9,
-            "reading_time_sec": 160642,
-            "reading_time": "44小时37分钟"
+            "reading_time_sec": 167005,
+            "reading_time": "46小时23分钟"
           },
           {
             "title": "社会小说",
             "reading_count": 7,
-            "reading_time_sec": 152460,
-            "reading_time": "42小时21分钟"
+            "reading_time_sec": 158823,
+            "reading_time": "44小时7分钟"
           },
           {
             "title": "影视原著",
@@ -277,9 +277,9 @@
           },
           {
             "title": "男生小说",
-            "reading_count": 4,
-            "reading_time_sec": 490717,
-            "reading_time": "136小时18分钟"
+            "reading_count": 5,
+            "reading_time_sec": 491248,
+            "reading_time": "136小时27分钟"
           },
           {
             "title": "古言精品",
@@ -296,19 +296,19 @@
         ]
       },
       "month_2026_12": {
-        "total_read_time_sec": 38010,
-        "total_read_time": "10小时33分钟",
-        "read_days": 13,
-        "day_average_sec": 2715,
-        "day_average": "45分钟",
-        "books_read": 6,
+        "total_read_time_sec": 44912,
+        "total_read_time": "12小时28分钟",
+        "read_days": 20,
+        "day_average_sec": 2138,
+        "day_average": "35分钟",
+        "books_read": 7,
         "books_finished": 0,
         "notes": 0,
         "prefer_category_word": "偏好阅读社会小说"
       }
     },
     "public_shelf_counts": {
-      "books": 183,
+      "books": 184,
       "albums": 2,
       "excluded_secret_books": 8,
       "excluded_mp_article_collection": true
@@ -317,20 +317,20 @@
       {
         "title": "尤利西斯（全2册）（人文经典·名著名译丛书）",
         "author": "[爱尔兰]詹姆斯·乔伊斯",
-        "progress": 44,
-        "last_read": "2026-12-14"
+        "progress": 67,
+        "last_read": "2026-12-21"
+      },
+      {
+        "title": "文城",
+        "author": "余华",
+        "progress": 1,
+        "last_read": "2026-12-15"
       },
       {
         "title": "三体全集（全三册）",
         "author": "刘慈欣",
         "progress": 86,
         "last_read": "2026-12-13"
-      },
-      {
-        "title": "文城",
-        "author": "余华",
-        "progress": 1,
-        "last_read": "2026-12-12"
       },
       {
         "title": "三国演义（人民文学版）",
