@@ -1,6 +1,6 @@
 # BTC 老钱包栏目
 
-页面：`/#btc-oldcoins`（各语言：`/en/#btc-oldcoins`、`/es/#btc-oldcoins`、`/ko/#btc-oldcoins`、`/ja/#btc-oldcoins`）。别名 `#btc`、`#oldcoins`。
+页面：`/btc-oldcoins/`（各语言：`/en/btc-oldcoins/`、`/es/btc-oldcoins/`、`/ko/btc-oldcoins/`、`/ja/btc-oldcoins/`）。入口在首页「推荐网站」。旧地址 `/#btc-oldcoins`、`/#btc`、`/#oldcoins` 会跳到新页面。
 
 盯住 5 年以上没动过、突然被转出的比特币，重点是 10 年以上的老币和 2009–2010 年的早期矿工。浏览器只加载本站的 JSON 和自托管的 ECharts，不请求任何外部接口，国内可直接打开（交易链接指向 mempool.space，只是普通外链）。
 

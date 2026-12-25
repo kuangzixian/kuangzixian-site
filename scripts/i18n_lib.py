@@ -461,6 +461,15 @@ BOOT_SCRIPT = r"""  <script>
       if (m) m.setAttribute("content", colors[s] || colors.blue);
     } catch (e) {}
     var raw = (location.hash || "#home").replace(/^#/, "").split("?")[0];
+    var moved = {
+      guojiadui: "/national-team/", gjd: "/national-team/", "national-team": "/national-team/",
+      "btc-oldcoins": "/btc-oldcoins/", btc: "/btc-oldcoins/", oldcoins: "/btc-oldcoins/"
+    };
+    var homePath = strip(location.pathname);
+    if ((homePath === "/" || homePath === "/index.html") && moved[raw]) {
+      location.replace((LOCALES[cur] || "") + moved[raw]);
+      return;
+    }
     var map = {
       "": "home", top: "home", home: "home",
       writing: "writing", logs: "writing", log: "writing",

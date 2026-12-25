@@ -1142,6 +1142,8 @@ def build_sitemap_xml(profile: dict, reading: dict, chats: list[dict], music: di
     # Language-specific HTML pages with hreflang alternates.
     alt_paths: list[tuple[str, str, str]] = [
         ("/", home_last, "weekly"),
+        ("/national-team/", home_last, "daily"),
+        ("/btc-oldcoins/", home_last, "daily"),
     ]
     for chat in chats:
         last = iso_date(chat.get("date") or chat.get("datetime")) or home_last

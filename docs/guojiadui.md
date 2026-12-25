@@ -1,6 +1,6 @@
 # 国家队动向栏目
 
-页面：`/#guojiadui`（各语言：`/en/#guojiadui`、`/es/#guojiadui`、`/ko/#guojiadui`、`/ja/#guojiadui`）。
+页面：`/national-team/`（各语言：`/en/national-team/`、`/es/national-team/`、`/ko/national-team/`、`/ja/national-team/`）。入口在首页「推荐网站」。旧地址 `/#guojiadui`、`/#gjd` 会跳到新页面。
 
 ## 数据
 

@@ -68,7 +68,10 @@ def tags_html(tags: list | None) -> str:
 
 def site_card_html(site: dict, loc: str = "zh") -> str:
     url = site.get("url") or site.get("canonical") or ""
-    name = site.get("name") or i18n_lib.pick(site, "title", loc) or url
+    name = i18n_lib.pick(site, "name", loc) or i18n_lib.pick(site, "title", loc) or url
+    internal = url.startswith("/") and not url.startswith("//")
+    if internal:
+        url = i18n_lib.localize_path(url, loc)
     domain = site.get("domain") or ""
     desc = i18n_lib.pick(site, "description", loc)
     own_class = " is-own" if site.get("own") else ""
@@ -98,7 +101,7 @@ def site_card_html(site: dict, loc: str = "zh") -> str:
     domain_html = f'<span class="site-domain">{escape_html(domain)}</span>' if domain else ""
     desc_html = f'<span class="site-desc">{escape_html(desc)}</span>' if desc else ""
     return (
-        f'<a class="card site-card{own_class}" href="{attr(url)}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="card site-card{own_class}" href="{attr(url)}"' + ("" if internal else ' target="_blank" rel="noopener noreferrer"') + ">"
         f"{icon}"
         '<span class="site-body">'
         f'<span class="site-head"><strong class="site-name">{escape_html(name)}</strong>{badge}</span>'
@@ -461,8 +464,6 @@ def tabs_html(current: str) -> str:
         ("music", "/#music", "音乐", "Music"),
         ("boardgames", "/#boardgames", "桌游", "Games"),
         ("sites", "/#sites", "推荐网站", "Sites"),
-        ("guojiadui", "/#guojiadui", "国家队", "State funds"),
-        ("btc-oldcoins", "/#btc-oldcoins", "BTC 老钱包", "Old BTC"),
         ("guestbook", "/#guestbook", "留言板", "Guestbook"),
         ("profile", "/#profile", "个人档", "Profile"),
     ]
@@ -675,6 +676,120 @@ def add_project_jsonld(html: str, loc: str) -> str:
     return html[: m.start(2)] + dumped + html[m.end(2) :]
 
 
+
+MONITORS = (
+    {
+        "id": "guojiadui",
+        "path": "/national-team/",
+        "dir": "national-team",
+        "script": "/js/guojiadui.js",
+        "drop_script": "js/btc-oldcoins.js",
+        "titles": {
+            "zh": "国家队动向｜匡子闲",
+            "en": "State fund flows | 匡子闲",
+            "es": "Flujos de fondos estatales | 匡子闲",
+            "ko": "국가대 동향 | 匡子闲",
+            "ja": "国家隊の動き | 匡子闲",
+        },
+        "descs": {
+            "zh": "每日宽基 ETF 份额变化 × 净值估算，非官方数据。",
+            "en": "Estimated from daily ETF share changes × NAV. Not official data.",
+            "es": "Estimación a partir del cambio diario de participaciones de ETF × valor liquidativo. No son datos oficiales.",
+            "ko": "광범위 지수 ETF의 일별 좌수 변화 × 순자산가치로 추정. 공식 데이터가 아닙니다.",
+            "ja": "広範指数ETFの日次口数変化 × 基準価額による推計。公式データではありません。",
+        },
+    },
+    {
+        "id": "btc-oldcoins",
+        "path": "/btc-oldcoins/",
+        "dir": "btc-oldcoins",
+        "script": "/js/btc-oldcoins.js",
+        "drop_script": "js/guojiadui.js",
+        "titles": {
+            "zh": "BTC 老钱包｜匡子闲",
+            "en": "Dormant bitcoin | 匡子闲",
+            "es": "Bitcoin dormido | 匡子闲",
+            "ko": "BTC 오래된 지갑 | 匡子闲",
+            "ja": "BTC 古いウォレット | 匡子闲",
+        },
+        "descs": {
+            "zh": "5 年以上没动过的比特币一转出就记下来，重点盯 10 年以上的老币和 2009–2010 年的早期矿工。数据直接来自区块链。",
+            "en": "Bitcoin that sat still for 5+ years and then moves, with a focus on 10y+ coins and 2009–2010 miners. Read straight from the blockchain.",
+            "es": "Bitcoin que llevaba 5+ años quieto y de repente se mueve, con foco en monedas de 10+ años y mineros de 2009–2010. Datos leídos directamente de la cadena de bloques.",
+            "ko": "5년 넘게 움직이지 않다가 이동한 비트코인을 기록합니다. 10년 이상 된 코인과 2009–2010년 초기 채굴자를 중점적으로 봅니다. 데이터는 블록체인에서 직접 읽습니다.",
+            "ja": "5 年以上動かなかったビットコインが動いたら記録します。10 年超のコインと 2009–2010 年の初期マイナーに注目。データはブロックチェーンから直接読み取っています。",
+        },
+    },
+)
+
+
+def extract_section(html: str, section_id: str) -> str:
+    start = html.find(f'<section id="{section_id}"')
+    if start < 0:
+        raise ValueError(f"missing section #{section_id}")
+    end = html.find("</section>", start)
+    if end < 0:
+        raise ValueError(f"unclosed section #{section_id}")
+    return html[start : end + len("</section>")]
+
+
+def remove_section(html: str, section_id: str) -> str:
+    start = html.find(f'<section id="{section_id}"')
+    if start < 0:
+        return html
+    end = html.find("</section>", start)
+    if end < 0:
+        raise ValueError(f"unclosed section #{section_id}")
+    end += len("</section>")
+    return html[:start] + html[end:]
+
+
+def strip_monitors_from_home(html: str) -> str:
+    html = remove_section(html, "guojiadui")
+    html = remove_section(html, "btc-oldcoins")
+    html = html.replace('  <script src="js/guojiadui.js"></script>\n', "")
+    html = html.replace('  <script src="/js/guojiadui.js"></script>\n', "")
+    html = html.replace('  <script src="js/btc-oldcoins.js"></script>\n', "")
+    html = html.replace('  <script src="/js/btc-oldcoins.js"></script>\n', "")
+    return html
+
+
+def build_monitor_page(raw_index: str, monitor: dict, loc: str) -> str:
+    html = raw_index
+    section = extract_section(html, monitor["id"])
+    html = remove_section(html, "guojiadui")
+    html = remove_section(html, "btc-oldcoins")
+    # Drop the other panels' content? Keep them; data-tab hides them.
+    marker = '<main id="main" class="qz-main">'
+    if marker not in html:
+        raise ValueError("main marker missing")
+    html = html.replace(marker, marker + "\n" + section, 1)
+    html = html.replace("<html lang=\"zh-CN\">", f'<html lang="zh-CN" data-tab="{monitor["id"]}">', 1)
+    html = re.sub(r'href="#([^"]+)"', r'href="/#\1"', html)
+    html = html.replace('  <script src="js/qzone.js"></script>\n', "")
+    html = html.replace(f'  <script src="{monitor["drop_script"]}"></script>\n', "")
+    # Mark 推荐网站 as the parent tab.
+    html = html.replace(
+        '<a class="qz-tab" role="tab" data-tab="sites"',
+        '<a class="qz-tab is-on" role="tab" data-tab="sites" aria-current="page"',
+        1,
+    )
+    html = i18n_lib.localize_document(
+        html,
+        loc,
+        path=monitor["path"],
+        title=monitor["titles"][loc],
+        desc=monitor["descs"][loc],
+    )
+    # localize_document rewrites the <html> tag, so pin the monitor tab afterwards.
+    html = re.sub(
+        r"<html\b[^>]*>",
+        lambda m: m.group(0)[:-1] + f' data-tab="{monitor["id"]}">',
+        html,
+        count=1,
+    )
+    return html
+
 def write_pages(dest: Path) -> None:
     chats_data = load_json("chats.json")
     chats = list(chats_data.get("chats") or [])
@@ -685,12 +800,19 @@ def write_pages(dest: Path) -> None:
 
     for loc in i18n_lib.ORDER:
         html = patch_index(raw_index, chats=chats, sites=sites, boardgames=boardgames, loc=loc)
+        html = strip_monitors_from_home(html)
         if loc == "zh":
             (dest / "index.html").write_text(html, encoding="utf-8")
         else:
             folder = dest / loc
             folder.mkdir(parents=True, exist_ok=True)
             (folder / "index.html").write_text(html, encoding="utf-8")
+
+        for monitor in MONITORS:
+            page = build_monitor_page(raw_index, monitor, loc)
+            folder = dest / monitor["dir"] if loc == "zh" else dest / loc / monitor["dir"]
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "index.html").write_text(page, encoding="utf-8")
 
         writing_dir = dest / "writing" if loc == "zh" else dest / loc / "writing"
         writing_dir.mkdir(parents=True, exist_ok=True)

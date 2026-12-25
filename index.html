@@ -39,6 +39,15 @@
       if (m) m.setAttribute("content", colors[s] || colors.blue);
     } catch (e) {}
     var raw = (location.hash || "#home").replace(/^#/, "").split("?")[0];
+    var moved = {
+      guojiadui: "/national-team/", gjd: "/national-team/", "national-team": "/national-team/",
+      "btc-oldcoins": "/btc-oldcoins/", btc: "/btc-oldcoins/", oldcoins: "/btc-oldcoins/"
+    };
+    if (moved[raw]) {
+      var lm = location.pathname.match(/^\/(en|es|ko|ja)(?=\/|$)/);
+      location.replace((lm ? "/" + lm[1] : "") + moved[raw]);
+      return;
+    }
     var map = {
       "": "home", top: "home", home: "home",
       writing: "writing", logs: "writing", log: "writing",
@@ -54,7 +63,9 @@
       ideas: "home"
     };
     var tab = map[raw] || "home";
-    document.documentElement.setAttribute("data-tab", tab);
+    if (document.documentElement.getAttribute("data-tab") == null) {
+      document.documentElement.setAttribute("data-tab", tab);
+    }
   })();
   </script>
   <link rel="icon" href="images/avatar.jpg" type="image/jpeg">
@@ -220,8 +231,6 @@
         <a class="qz-tab" role="tab" data-tab="music" href="#music" aria-controls="music"><span class="zh">音乐</span><span class="en-only">Music</span></a>
         <a class="qz-tab" role="tab" data-tab="boardgames" href="#boardgames" aria-controls="boardgames"><span class="zh">桌游</span><span class="en-only">Games</span></a>
         <a class="qz-tab" role="tab" data-tab="sites" href="#sites" aria-controls="sites"><span class="zh">推荐网站</span><span class="en-only">Sites</span></a>
-        <a class="qz-tab" role="tab" data-tab="guojiadui" href="#guojiadui" aria-controls="guojiadui"><span class="zh">国家队</span><span class="en-only">State funds</span></a>
-        <a class="qz-tab" role="tab" data-tab="btc-oldcoins" href="#btc-oldcoins" aria-controls="btc-oldcoins"><span class="zh">BTC 老钱包</span><span class="en-only">Old BTC</span></a>
         <a class="qz-tab" role="tab" data-tab="guestbook" href="#guestbook" aria-controls="guestbook"><span class="zh">留言板</span><span class="en-only">Guestbook</span></a>
         <a class="qz-tab" role="tab" data-tab="profile" href="#profile" aria-controls="profile"><span class="zh">个人档</span><span class="en-only">Profile</span></a>
       </nav>
